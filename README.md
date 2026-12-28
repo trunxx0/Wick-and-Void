@@ -1,6 +1,6 @@
 # Wick & Void
 
-A space strategy game for one or two players that runs in a web browser. Lay out a galaxy, lead one of nine peoples, and be holding the Mother Lamp when the war ends.
+A space strategy game for one or two players that runs in a web browser. Lay out a galaxy, lead one of ten peoples, and be holding the Mother Lamp when the war ends.
 
 ## Play
 
@@ -10,7 +10,7 @@ Online: https://trunxx0.github.io/Wick-and-Void/
 
 - [Standing Orders](https://trunxx0.github.io/Wick-and-Void/rules/), the rules
 - [The Book of Small Lights](https://trunxx0.github.io/Wick-and-Void/booklet/), the lore
-- [Ships of the Nine Fleets](https://trunxx0.github.io/Wick-and-Void/register/), the ships
+- [Ships of the Ten Fleets](https://trunxx0.github.io/Wick-and-Void/register/), the ships
 
 ## Play on your own computer
 
@@ -40,5 +40,5 @@ The solo war in progress, a war for two on the device that started it, the list 
 - `art`, `ships`, `real`: engraved and painted pictures
 - `rules`: Standing Orders, the rules in full
 - `booklet`: The Book of Small Lights
-- `register`: Ships of the Nine Fleets
+- `register`: Ships of the Ten Fleets
 - `fonts`: Barlow, Saira Stencil One and Literata, under the SIL Open Font License
