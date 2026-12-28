@@ -6,7 +6,15 @@ A space strategy game for one or two players that runs in a web browser. Lay out
 
 Online: https://trunxx0.github.io/Wick-and-Void/
 
-On your own computer: choose **Code > Download ZIP** above, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. There is nothing to install, and it works without a connection. Keep all the folders next to `index.html`.
+## Read
+
+- [Standing Orders](https://trunxx0.github.io/Wick-and-Void/rules/), the rules
+- [The Book of Small Lights](https://trunxx0.github.io/Wick-and-Void/booklet/), the lore
+- [Ships of the Nine Fleets](https://trunxx0.github.io/Wick-and-Void/register/), the ships
+
+## Play on your own computer
+
+Choose **Code > Download ZIP** above, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. There is nothing to install, and it works without a connection. Keep all the folders next to `index.html`.
 
 ## Play with someone on another device
 
@@ -30,6 +38,7 @@ The solo war in progress, a war for two on the device that started it, the list 
 - `engine.js`: the rules and the computer rivals
 - `peerjs.min.js`: connects two devices (PeerJS, MIT License)
 - `art`, `ships`, `real`: engraved and painted pictures
+- `rules`: Standing Orders, the rules in full
 - `booklet`: The Book of Small Lights
 - `register`: Ships of the Nine Fleets
 - `fonts`: Barlow, Saira Stencil One and Literata, under the SIL Open Font License
