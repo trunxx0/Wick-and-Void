@@ -61,11 +61,11 @@ function drawMap(){if(!G)return;const near=view.k>1.55;let s=`<g transform="tran
  const clamp=()=>{view.k=Math.min(3.2,Math.max(1,view.k));const m=290*(view.k-1)+(view.k>1?60:0);view.x=Math.max(-m,Math.min(m,view.x));view.y=Math.max(-m,Math.min(m,view.y))};
  const tf=()=>{const g=$('#map>g');if(g)g.setAttribute('transform',`translate(${view.x} ${view.y}) scale(${view.k})`)};
  const pt=e=>{const b=$('#map').getBoundingClientRect(),c=scale();return[(e.clientX-b.left-b.width/2)*c,(e.clientY-b.top-b.height/2)*c]};
- el.addEventListener('pointerdown',e=>{if(e.target.closest('#zoom'))return;pts.set(e.pointerId,pt(e));if(pts.size===1){moved=0;st={t:e.target.closest('.hx')}}});
+ el.addEventListener('pointerdown',e=>{if(e.target.closest('#zoom'))return;/* a first finger means no others are down, whatever we missed */if(e.isPrimary)pts.clear();pts.set(e.pointerId,pt(e));if(pts.size===1){moved=0;st={t:e.target.closest('.hx')}}});
  el.addEventListener('pointermove',e=>{const a=pts.get(e.pointerId);if(!a)return;const b=pt(e);if(pts.size===1){const dx=b[0]-a[0],dy=b[1]-a[1];moved+=Math.hypot(dx,dy)/scale();if(moved>8&&view.k>1){view.x+=dx;view.y+=dy}}
    else{const o=[...pts].find(([i])=>i!==e.pointerId)[1];const d0=Math.hypot(a[0]-o[0],a[1]-o[1])||1,d1=Math.hypot(b[0]-o[0],b[1]-o[1]),f=Math.min(3.2,Math.max(1,view.k*d1/d0))/view.k,c=[(b[0]+o[0])/2,(b[1]+o[1])/2];view.x=c[0]-(c[0]-view.x)*f;view.y=c[1]-(c[1]-view.y)*f;view.k*=f;moved=99}
    pts.set(e.pointerId,b);clamp();tf()});
- const up=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size){if(moved<=8&&e.type==='pointerup'&&st&&st.t&&G)tapHex(+st.t.dataset.h);else drawMap()}};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ const up=e=>{if(!pts.delete(e.pointerId))return;if(!pts.size&&G){if(moved<=8&&e.type==='pointerup'&&st&&st.t&&el.contains(e.target))tapHex(+st.t.dataset.h);else drawMap()}};/* on the window: the map can be redrawn, or covered, with a finger still on it */for(const t of['pointerup','pointercancel'])addEventListener(t,up,true);addEventListener('blur',()=>pts.clear());
  el.addEventListener('wheel',e=>{e.preventDefault();const c=pt(e),k=view.k;view.k*=e.deltaY<0?1.15:.87;clamp();const f=view.k/k;view.x=c[0]-(c[0]-view.x)*f;view.y=c[1]-(c[1]-view.y)*f;clamp();drawMap()},{passive:false});
  el.addEventListener('keydown',e=>{const h=e.target.closest('.hx');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapHex(+h.dataset.h)}});
  $('#zoom').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.z)return;if(b.dataset.z==='1'){const i=sel??G.pl[ME].home;const first=view.k===1;view.k*=1.7;if(first){view.x=-XY[i][0]*view.k;view.y=-XY[i][1]*view.k}}else{view.k=1;view.x=view.y=0}clamp();drawMap()})}
