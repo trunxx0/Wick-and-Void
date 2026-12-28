@@ -213,6 +213,7 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 #wars{display:grid;gap:6px}#wars[hidden]{display:none}#wars .card{grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px}#wars .card span{display:grid}
 .lostn{font-style:italic;color:var(--soft)}
 @media(min-aspect-ratio:5/4){#tale header{min-height:84vh}#tale .wide{height:86vh}}
+.card.deal{border:2px solid transparent}.card.deal[aria-pressed=true]{border-color:var(--cream);background:var(--deep)}.card.deal:disabled{opacity:.6}
 /* two devices */
 #duob{display:grid;gap:8px}#duob[hidden]{display:none}#duob .row{gap:8px}#duob .row button{flex:1}
 #duo{position:fixed;inset:0;overflow-y:auto;z-index:32;background:var(--bg)}#duo[hidden]{display:none}.din{max-width:620px;margin:0 auto;padding:calc(28px + var(--top)) 18px calc(28px + var(--bot));display:grid;gap:16px}.din>h2{font-size:34px}.din .row{gap:8px}.din .row button{flex:1;min-height:52px}
@@ -227,7 +228,7 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 <section id="dec" class="sheet" role="dialog" aria-labelledby="dech" hidden><header><h2 id="dech"></h2><button data-a="min">See map</button></header><div class="body"></div><footer></footer></section>
 <section id="info" class="sheet" role="dialog" aria-labelledby="infoh" hidden><header><h2 id="infoh"></h2><button data-a="close">Close</button></header><div class="body"></div><footer></footer></section>
 <div id="arena" hidden role="dialog" aria-label="Battle"><div id="ah"></div><div id="af"></div><div id="ad"></div><div id="ab"></div><svg id="beams" aria-hidden="true"></svg><canvas id="fx" aria-hidden="true"></canvas></div><div id="view" hidden role="dialog" aria-label="A closer look"></div>
-<script src="peerjs.min.js"></script>
-<script src="engine.js"></script>
-<script src="ui.js"></script>
+<script src="peerjs.min.js?v=632d7b8a"></script>
+<script src="engine.js?v=479b6c2e"></script>
+<script src="ui.js?v=87354f6e"></script>
 </body></html>

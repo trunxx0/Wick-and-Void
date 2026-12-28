@@ -18,15 +18,15 @@ const SPACE = ['skiff',...SHIPS];
 const LOSS = ['skiff','cutter','lancer','hauler','bastion','flag','cathedral'];
 
 const FACTIONS = {
-  tallow:  {n:'Tallow Court',      c:'#ee942c', home:'Candlewick',  flag:{n:'Paid in Full',t:'When its side wins a space battle, take 2 crowns from the loser.'}, t:'Clerks who bill the stars by the hour.', ab:[['Compound Interest','Gain 2 extra crowns every dawn.'],['Buy Out','Once a round, buy an unclaimed world in or beside a system where you are present. Pay crowns equal to its Forge and Voice, plus 2 for each defender. They work for you now.']], tech:['guild','slips'], start:{hauler:2,lancer:1,cutter:1,skiff:2,warden:4}},
-  ossuary: {n:'Ossuary Fleet',     c:'#f0e4ce', home:'The Reliquary',flag:{n:'Next of Kin',t:'Rolls 1 more die for each ship you’ve lost in the battle, Torches aside.'}, t:'Every hull is crewed by its ancestors.', ab:[['Prize Money','When you win a space battle, gain 1 crown for each ship you destroyed, Torches aside.'],['The Dead Serve','When you win a space battle, the biggest ship you destroyed, up to a Furnace, joins your fleet if there’s room.']], tech:['salvo','rigging'], start:{hauler:2,bastion:1,lancer:2,cutter:1,skiff:3,warden:7}},
-  murmur:  {n:'The Murmuration',   c:'#7cc0f7', home:'Roost',        flag:{n:'The Whole Idea',t:'1 free Torch joins it each dawn, if there’s room.'}, t:'One mind, nine million wings.', ab:[['Flight','Your Torches need no berths and fly 2 systems on their own. Any without a berth still take up fleet limit, but yours starts at 4, not 3.'],['Replace What Is Missing','Your Torches hit on 9+. Each dawn, the Torches you lost in battle last round are rebuilt at your home, if there’s room.']], tech:['rigging','salvo'], start:{hauler:2,cutter:1,skiff:5,warden:4}},
-  verdig:  {n:'Verdigris Compact', c:'#35cba8', home:'Patina',       flag:{n:'Still Afloat',t:'Counts as a Yard, so you can build wherever it is.'}, t:'Shipwrights gone slowly green with age.', ab:[['Part of the Boat','Your Furnaces cost 3 Forge, not 4.'],['Both Sides','Whenever two rivals fight a space battle, gain 1 crown, up to 3 a round.']], tech:['slips','salvo'], start:{hauler:2,bastion:2,warden:5}},
-  choir:   {n:'The Quiet Choir',   c:'#d795f0', home:'Hush',         flag:{n:'Pin Drop',t:'In its battles, the enemy can’t retreat or play gambits.'}, t:'They have never once raised their voices.', ab:[['The Bench They Watch','Gain 3 extra Voice every dawn, and win tied votes.'],['Dead Channel','Once a round, silence a rival fleet within 2 systems of you, away from its home. It can’t move until dawn.'],['Opening Note','Before a space battle, pay 1 Voice for each Taper you want to fire first, hitting on 7+.']], tech:['gardens','drill'], start:{hauler:2,lancer:3,cutter:1,skiff:3,warden:6}},
-  thorn:   {n:'Thornmothers',      c:'#8fce3a', home:'Bramblehold',  flag:{n:'Perennial',t:'1 free Keeper grows aboard each dawn, if there’s a berth.'}, t:'They grow soldiers and harvest worlds.', ab:[['Seeded Ground','The first unclaimed world you take each round gains 1 extra Keeper.'],['Taking a Cutting','When you win a landing, gain 1 Keeper there for every 2 defenders killed, rounded up.']], tech:['drill','gardens'], start:{hauler:2,lancer:2,cutter:1,skiff:3,warden:7}},
-  marg:    {n:'The Marginalia',    c:'#ff6f57', home:'Colophon',     flag:{n:'Citation Needed',t:'Once a round, when it wins a space battle, copy a discovery that the loser knows.'}, t:'Living text from the margins of a burnt archive.', ab:[['Read Ahead','When you spend an order to follow the Scholar, you get its full power: one discovery free, and a second for 5 Forge.'],['Edited Orders','Once a round, take 1 order from a rival who has more orders than you.']], tech:['drill'], start:{hauler:2,lancer:2,cutter:1,skiff:2,warden:5}},
-  noon:    {n:'Order of Noon',     c:'#fff04d', home:'Meridian',     flag:{n:'High Noon',t:'Enemy ships facing it hit 1 worse.'}, t:'On their world the sun has never set. They mean to share it.', ab:[['Glass, Not Guns','Your Keepers fight hand to hand. They hit 1 better, and the enemy hits them 1 worse. Before the first round, the enemy gets up to 2 free shots.'],['The Long Noon','The first time you take a rival’s world each round, gain 1 order and 1 crown.'],['First Through the Door','Each of your Tapers carries 1 Keeper.']], tech:['drill','rigging'], start:{hauler:1,lancer:3,cutter:1,skiff:2,warden:6}},
-  relief:  {n:'The Relief',        c:'#8580ff', home:'Handover',     flag:{n:'Nearly There',t:'Its fleet can leave a system that you’ve already kindled this round.'}, t:'Eleven thousand years late for their shift.', ab:[['The Last Boat','You start with a Corona. It’s worn out: until you know Corona Plans, yours roll 2 dice, move 1 and can’t take an extra hit.'],['Service Manuals','Corona Plans need only 2 Arms discoveries, and your Coronas cost 8 Forge, not 9.']], tech:['gardens'], start:{hauler:1,cathedral:1,lancer:1,cutter:1,skiff:2,warden:5}}
+  tallow:  {n:'Tallow Court',      c:'#ee942c', home:'Candlewick',  flag:{n:'Paid in Full',t:'When its side wins a space battle, take 2 crowns from the loser.'}, t:'Clerks who bill the stars by the hour.', ab:[['Compound Interest','Gain 2 extra crowns every dawn.'],['Buy Out','Once a round, buy an unclaimed world in or beside a system where you are present. Pay crowns equal to its Forge and Voice, plus 2 for each defender. They work for you now.']], tech:['guild','slips'], start:{hauler:2,lancer:1,skiff:4,warden:5}},
+  ossuary: {n:'Ossuary Fleet',     c:'#f0e4ce', home:'The Reliquary',flag:{n:'Next of Kin',t:'Rolls 1 more die for each ship you’ve lost in the battle, Torches aside.'}, t:'Every hull is crewed by its ancestors.', ab:[['Prize Money','When you win a space battle, gain 2 crowns, and 1 more for each ship you destroyed, Torches aside.'],['The Dead Serve','When you win a space battle, the biggest ship you destroyed, up to a Furnace, joins your fleet if there’s room.']], tech:['salvo','rigging'], start:{hauler:2,bastion:1,skiff:4,warden:8}},
+  murmur:  {n:'The Murmuration',   c:'#7cc0f7', home:'Roost',        flag:{n:'The Whole Idea',t:'1 free Torch joins it each dawn, if there’s room.'}, t:'One mind, nine million wings.', ab:[['Flight','Your Torches need no berths and fly 2 systems on their own. Any without a berth still take up fleet limit, but yours starts at 4, not 3.'],['Replace What Is Missing','Your Torches hit on 9+. Each dawn, the Torches you lost in battle last round are rebuilt at your home, if there’s room.']], tech:['rigging','salvo'], start:{hauler:2,skiff:5,warden:4}},
+  verdig:  {n:'Verdigris Compact', c:'#35cba8', home:'Patina',       flag:{n:'Still Afloat',t:'Counts as a Yard, so you can build wherever it is.'}, t:'Shipwrights gone slowly green with age.', ab:[['Part of the Boat','Your Furnaces cost 3 Forge, not 4.'],['Both Sides','Whenever two rivals fight a space battle, gain 1 crown, up to 2 a round.']], tech:['slips','salvo'], start:{hauler:1,bastion:1,cutter:1,skiff:2,warden:5}},
+  choir:   {n:'The Quiet Choir',   c:'#d795f0', home:'Hush',         flag:{n:'Pin Drop',t:'In its battles, the enemy can’t retreat or play gambits.'}, t:'They have never once raised their voices.', ab:[['The Bench They Watch','Gain 3 extra Voice every dawn, and win tied votes.'],['Dead Channel','Once a round, silence a rival fleet within 2 systems of you, away from its home. It can’t move until dawn.'],['Opening Note','Before a space battle, pay 1 Voice for each Taper you want to fire first, hitting on 7+.']], tech:['gardens','drill'], start:{hauler:2,lancer:1,skiff:4,warden:7}},
+  thorn:   {n:'Thornmothers',      c:'#8fce3a', home:'Bramblehold',  flag:{n:'Perennial',t:'1 free Keeper grows aboard each dawn, if there’s a berth.'}, t:'They grow soldiers and harvest worlds.', ab:[['Seeded Ground','The first unclaimed world you take each round gains 2 extra Keepers.'],['Taking a Cutting','When you win a landing, gain 1 Keeper there for every 2 defenders killed.']], tech:['drill','gardens'], start:{hauler:2,lancer:1,skiff:3,warden:8}},
+  marg:    {n:'The Marginalia',    c:'#ff6f57', home:'Colophon',     flag:{n:'Citation Needed',t:'Once a round, when it wins a space battle, copy a discovery that the loser knows.'}, t:'Living text from the margins of a burnt archive.', ab:[['Read Ahead','When you spend an order to follow the Scholar, you get its full power: one discovery free, and a second for 5 Forge.'],['Edited Orders','Once a round, take 1 order from a rival who has more orders than you.']], tech:['drill'], start:{hauler:2,lancer:1,skiff:4,warden:6}},
+  noon:    {n:'Order of Noon',     c:'#fff04d', home:'Meridian',     flag:{n:'High Noon',t:'Enemy ships facing it hit 1 worse.'}, t:'On their world the sun has never set. They mean to share it.', ab:[['Glass, Not Guns','Your Keepers fight hand to hand. They hit 1 better, and the enemy hits them 1 worse. Before the first round, the enemy gets up to 2 free shots.'],['The Long Noon','The first time you take a rival’s world each round, gain 1 order and 2 crowns.'],['First Through the Door','Each of your Tapers carries 1 Keeper.']], tech:['drill','rigging'], start:{hauler:1,lancer:2,skiff:3,warden:7}},
+  relief:  {n:'The Relief',        c:'#8580ff', home:'Handover',     flag:{n:'Nearly There',t:'Its fleet can leave a system that you’ve already kindled this round.'}, t:'Eleven thousand years late for their shift.', ab:[['The Last Boat','You start with a Corona. It’s worn out: until you know Corona Plans, yours roll 2 dice, move 1 and can’t take an extra hit.'],['Service Manuals','Corona Plans need only 2 Arms discoveries, and your Coronas cost 8 Forge, not 9.']], tech:['gardens'], start:{hauler:1,cathedral:1,cutter:1,skiff:2,warden:4}}
 };
 
 const SCHOOLS = {sail:'Sails',arms:'Arms',life:'Life',work:'Works'};
@@ -38,7 +38,7 @@ const TECH = {
   salvo:  {s:'arms',l:0,n:'Opening Salvo',t:'Snuffers fire 3 dice at Torches before a battle, hitting on 7+.'},
   glass:  {s:'arms',l:1,n:'Tempered Glass',t:'Torches and Snuffers hit 1 better.'},
   mirror: {s:'arms',l:2,n:'Mirror Plating',t:'Ignore the first hit against you in every space battle.'},
-  plans:  {s:'arms',l:3,n:'Corona Plans',t:'You may build Coronas.'},
+  plans:  {s:'arms',l:3,n:'Corona Plans',t:'You may build Coronas, and have up to 3 at a time.'},
   drill:  {s:'life',l:0,n:'Drill Masters',t:'Each dawn, 1 free Keeper joins your home.'},
   gardens:{s:'life',l:1,n:'Deep Gardens',t:'Gain 1 Voice each dawn for every 3 worlds you hold.'},
   surgeon:{s:'life',l:2,n:'Field Surgeons',t:'Keepers hit on 6+.'},
@@ -48,7 +48,7 @@ const TECH = {
   exchange:{s:'work',l:2,n:'Grand Exchange',t:'Gain 2 extra crowns every dawn.'},
   master: {s:'work',l:3,n:'Master Builders',t:'Every build costs 3 less Forge.'},
   cold:   {s:'sail',l:1,n:'Cold Running',t:'Undertows don’t stop your ships, and Batteries hit you 2 worse.'},
-  light:  {s:'arms',l:2,n:'Lighthouse Guns',t:'Once a round each, your Batteries also fire at rival fleets entering a neighbouring system, hitting on 7+. They can’t see into or out of the dark.'},
+  light:  {s:'arms',l:2,n:'Lighthouse Guns',t:'Once a round each, your Batteries can also fire at rival fleets entering a neighbouring system, hitting on 7+. You choose when. They can’t see into or out of the dark.'},
   triage: {s:'life',l:1,n:'Triage',t:'After a ground battle you win, get back half of the Keepers you lost.'},
   prefab: {s:'work',l:1,n:'Prefabrication',t:'Torches and Keepers don’t count towards a Yard’s limit.'},
   /* each people's own: l counts everything you already know */
@@ -76,7 +76,7 @@ const MANDATES = {
   1:{n:'Harbinger', t:'Draw 2 gambits and choose first next round.', f:'1 order: draw 1 gambit.'},
   2:{n:'Envoy',     t:'Gain 2 orders and raise your fleet limit by 1 (up to 8).', f:'3 Voice: gain 1 order.'},
   3:{n:'Broker',    t:'Gain 5 crowns.', f:'1 order: gain 3 crowns.'},
-  4:{n:'Mason',     t:'Raise a Yard and a Battery on worlds you hold. Four Batteries at most, two to a system.', f:'1 order and 1 Forge: raise a Battery.'},
+  4:{n:'Mason',     t:'Raise a Yard and a Battery on worlds you hold. You can have three Yards, and four Batteries, two to a system.', f:'1 order and 1 Forge: raise a Battery.'},
   5:{n:'Shipwright',t:'Gain 3 Forge, then build at one Yard without kindling it.', f:'1 order: build at one Yard without kindling it.'},
   6:{n:'Scholar',   t:'Make one discovery free. You may make a second for 5 Forge.', f:'1 order and 4 Forge: make one discovery.'},
   7:{n:'Chronicler',t:'Draw a vow, then score a public ambition you meet right now. If you hold the Mother Lamp, gain 1 glory as well.', f:'1 order: draw a vow.'}
@@ -275,6 +275,9 @@ const unclaimed=(G,h)=>{const s=G.sys[h];return h!==LAMP&&!s.fl&&s.homeOf==null&
 /* one fleet a round sails free under Free Lanes */
 const drifts=(G,p,h,mv)=>G.laws.includes('drift')&&!G.pl[p].st.drift&&unclaimed(G,h)&&mv.length===1;
 const orderCost=(G,p)=>5+2*(G.pl[p].st.bo||0),capCost=(G,p)=>2*G.pl[p].cap;
+/* what a shopping list of o orders and c steps of fleet limit comes to */
+const spendCost=(G,p,o,c)=>{let n=0;for(let i=0;i<o;i++)n+=orderCost(G,p)+2*i;for(let i=0;i<c;i++)n+=2*(G.pl[p].cap+i);return n};
+const spendable=(G,p)=>{const x=G.pl[p];return canPay(G,p,'voice',orderCost(G,p))||(x.cap<8&&canPay(G,p,'voice',capCost(G,p)))};
 /* the three abilities a player chooses when to use */
 const POWER={tallow:1,choir:1,marg:1};
 const buyCost=w=>Math.max(2,w.f+w.v+2*w.w);
@@ -352,14 +355,14 @@ const batDice=G=>G.laws.includes('twinned')?2:1;
 const batteries=(G,h,p)=>G.sys[h].w.reduce((a,w)=>a+(G.worlds[w].o>=0&&G.worlds[w].o!==p?G.worlds[w].bat:0),0);
 /* undamaged ships sail first; this is how many damaged ones go with a move */
 function hurtOf(G,p,m){const f=G.sys[m.from].fl;if(!f||f.o!==p||!f.hurt)return 0;return Math.max(0,armour(G,p,m.u)-(armour(G,p,f.u)-f.hurt))}
-function odds(G,p,to,moves,n=150){const s=G.sys[to];const u={};let ah=0;if(s.fl&&s.fl.o===p){Object.assign(u,s.fl.u);ah=s.fl.hurt||0}for(const m of moves){for(const k in m.u)add(u,k,m.u[k]);ah+=hurtOf(G,p,m)}
-  const foe=s.fl&&s.fl.o!==p?s.fl:null,b=batteries(G,to,p);if(!foe&&!b)return 1;
+function odds(G,p,to,moves,n=150,dl=[]){const s=G.sys[to];const u={};let ah=0;if(s.fl&&s.fl.o===p){Object.assign(u,s.fl.u);ah=s.fl.hurt||0}for(const m of moves){for(const k in m.u)add(u,k,m.u[k]);ah+=hurtOf(G,p,m)}
+  const foe=s.fl&&s.fl.o!==p&&!dl.includes('quit'+s.fl.o)?s.fl:null,b=s.w.reduce((a,w)=>{const W=G.worlds[w];return a+(W.o>=0&&W.o!==p&&!dl.includes('mute'+W.o)?W.bat:0)},0);if(!foe&&!b)return 1;
   return simSpace(u,modsFor(G,p,to,false),foe?foe.u:{},modsFor(G,foe?foe.o:-1,to,true),n,b*batDice(G),ah,foe?foe.hurt||0:0)}
 
 /* ---------- new game ---------- */
 function newGame(opt){
   const G={v:5,one:1,seed:opt.seed??Math.floor(Math.random()*2**31),round:1,phase:'draft',target:opt.target||10,level:opt.level??1,auto:!!opt.auto,
-    pl:[],sys:[],worlds:[],goals:[],vowDeck:[],gdeck:[],laws:[],motions:[],truce:{},grudge:{},log:[],first:0,win:null};
+    pl:[],sys:[],worlds:[],goals:[],vowDeck:[],gdeck:[],laws:[],motions:[],truce:{},grudge:{},log:[],first:0,harb:0,win:null};
   G.rng=G.seed|0;
   const n=(opt.rivals??3)+1;
   const men=opt.humans||[[0,opt.faction||'tallow']],mf=men.map(m=>m[1]),keys=shuffle(G,Object.keys(FACTIONS).filter(k=>opt.humans?!mf.includes(k):k!==opt.faction)).slice(0,n-men.length);
@@ -410,8 +413,24 @@ function dawnIncome(G,p){const x=G.pl[p],i=income(G,p);x.forge=i.f;x.voice=i.v;x
   if(x.owe){x.crowns=Math.max(0,x.crowns-x.owe);x.owe=0}if(x.gambits.length<6)draw(G,p,1)}
 function draw(G,p,n){for(let i=0;i<n;i++){if(!G.gdeck.length)G.gdeck=shuffle(G,Object.keys(GAMBITS).flatMap(k=>[k,k]));if(G.pl[p].gambits.length<7)G.pl[p].gambits.push(G.gdeck.pop())}}
 function drawVow(G,p){if(G.pl[p].vows.length<4&&G.vowDeck.length){G.pl[p].vows.push(G.vowDeck.pop());return true}return false}
-function startDraft(G){const n=G.pl.length,per=n<=3?2:1;G.pool=Object.keys(MANDATES).map(Number);G.bonus=G.bonus||{};G.pl.forEach(p=>{p.man=[];p.used=[];p.passed=false;p.st={}});
+function startDraft(G){G.held=G.held&&G.held.p===G.first?{p:G.first,n:G.held.n+1}:{p:G.first,n:1};const n=G.pl.length,per=n<=3?2:1;G.pool=Object.keys(MANDATES).map(Number);G.bonus=G.bonus||{};G.pl.forEach(p=>{p.man=[];p.used=[];p.passed=false;p.st={}});
   G.dq=[];for(let r=0;r<per;r++){const o=[...Array(n).keys()].map(i=>(G.first+i)%n);G.dq.push(...(r%2?o.reverse():o))}G.phase='draft'}
+
+/* ---------- deals over one campaign ---------- */
+/* Lighthouse Guns that can reach a fleet sailing into to, by owner */
+function gunsOn(G,p,to){const o=new Map();if(has(G,p,'codes')||G.sys[to].dark)return o;for(const h of NB[to]){if(G.sys[h].dark)continue;for(const wi of G.sys[h].w){const w=G.worlds[wi];if(w.o<0||w.o===p||!w.bat||!has(G,w.o,'light')||truced(G,p,w.o))continue;const n=w.bat-(w.shot||0);if(n>0){if(!o.has(w.o))o.set(w.o,[]);o.get(w.o).push([wi,n])}}}return o}
+const ownersAt=(G,h)=>{const s=G.sys[h],o=new Set(s.w.map(w=>G.worlds[w].o));if(s.fl)o.add(s.fl.o);o.delete(-1);return o};
+const sore=(G,p,q)=>Math.min(3,Math.floor((G.grudge[q+'-'+p]||0)/2))+(G.pl[p].glory-G.pl[q].glory>=4?1:0);
+/* what p has to pay q: a bystander to hold their guns, the people under attack to hold their Batteries, or to leave */
+function bribe(G,p,q,k,to,n,dw){if(k==='quit'){const v=SPACE.reduce((a,z)=>a+(G.sys[to].fl.u[z]||0)*U[z].cost,0);return Math.min(14,Math.max(5,Math.round(3+v*(.2+.6*dw))+sore(G,p,q)))}return (k==='mute'||ownersAt(G,to).has(q)?3+2*n:1+n)+sore(G,p,q)}
+/* everything p could ask for while planning this campaign, with a price, or the reason they won't */
+const SURE='think they’ll win';
+function dealsFor(G,p,to,mv){const s=G.sys[to],L=[],u={};for(const m of mv)for(const k in m.u)add(u,k,m.u[k]);const orbit=s.fl&&s.fl.o===p,sail=nShips(u)+(u.skiff||0)>0;if(!sail&&!orbit)return L;
+  const no=q=>G.pl[q].ai&&!willTruce(G,p,q)?'won’t take your money':'',f=s.fl&&s.fl.o!==p?s.fl:null;
+  if(sail)for(const[q,g]of gunsOn(G,p,to)){const n=g.reduce((a,z)=>a+z[1],0);L.push({k:'hold',q,n,c:bribe(G,p,q,'hold',to,n),no:no(q)})}
+  if(!has(G,p,'codes')){const b={};for(const w of s.w){const W=G.worlds[w];if(W.o>=0&&W.o!==p&&W.bat)b[W.o]=(b[W.o]||0)+W.bat}for(const q in b)L.push({k:'mute',q:+q,n:b[q],c:bribe(G,p,+q,'mute',to,b[q]),no:no(+q)})}
+  if(f&&sail){const q=f.o,dw=1-odds(G,p,to,mv,160),mine=s.homeOf===q||(to===LAMP&&lampOwner(G)===q);L.push({k:'quit',q,dw,c:bribe(G,p,q,'quit',to,0,dw),no:!escapes(G,q,to,f.u).length?'have nowhere to go':G.pl[q].ai&&mine?'won’t leave this system for any money':no(q)||(G.pl[q].ai&&dw>.65?SURE:'')})}
+  return L}
 
 /* ---------- the running game ---------- */
 class Game{
@@ -422,23 +441,30 @@ class Game{
   async say(p,t,h){t=tell(this.G,t);log(this.G,p,t,h);if(this.h.event)await this.h.event({p,t,h})}
   async run(){while(!this.stop&&this.G.phase!=='over'){if(this.h.checkpoint)this.h.checkpoint(this.G);await this.step()}if(!this.stop&&this.h.checkpoint)this.h.checkpoint(this.G);if(!this.stop&&this.h.over)this.h.over(this.G)}
   async step(){const G=this.G;if(G.phase==='build')return this.build_();
-    if(G.phase==='draft')return this.draft();if(G.phase==='act')return this.act();if(G.phase==='dusk')return this.dusk();if(G.phase==='conclave')return this.conclave();if(G.phase==='dawn')return this.dawn()}
+    if(G.phase==='draft')return this.draft();if(G.phase==='spend')return this.spend();if(G.phase==='act')return this.act();if(G.phase==='dusk')return this.dusk();if(G.phase==='conclave')return this.conclave();if(G.phase==='dawn')return this.dawn()}
   async build_(){const G=this.G;if(!G.tq.length){G.sys.filter(s=>s.k==='unset').forEach(s=>{const t=G.spare.shift()||{k:'void',ws:[]};putTile(G,s.i,t)});delete G.hands;delete G.spare;delete G.tq;begin(G);return}
     const p=G.tq[0],H=G.hands[p];if(!H.some(t=>tileSpots(G,t).length)){const h=tileSpots(G)[0];putTile(G,h,{k:'void',ws:H.shift().ws});G.tq.shift();return}
     const a=await this.a(p).tile(G,p);if(this.stop||!a)return;const t=H[a.i];if(!t||!tileSpots(G,t).includes(a.h))return;H.splice(a.i,1);G.tq.shift();putTile(G,a.h,t);await this.say(p,()=>`${nm(G,p)} placed ${place(G,a.h)}.`,a.h)}
   async draft(){const G=this.G;if(!G.dq.length){
       for(const m of G.pool)G.bonus[m]=(G.bonus[m]||0)+1;
-      G.order=[...G.pl.keys()].sort((a,b)=>Math.min(...G.pl[a].man)-Math.min(...G.pl[b].man));G.turn=0;G.phase='act';return}
+      G.order=[...G.pl.keys()].sort((a,b)=>Math.min(...G.pl[a].man)-Math.min(...G.pl[b].man));G.turn=0;G.phase='spend';return}
     const p=G.dq[0],m=await this.a(p).draft(G,p,G.pool);if(this.stop)return;G.dq.shift();G.pool=G.pool.filter(x=>x!==m);G.pl[p].man.push(m);
     const b=G.bonus[m]||0;G.pl[p].crowns+=b;G.bonus[m]=0;await this.say(p,()=>`${nm(G,p)} took the ${MANDATES[m].n} mandate${b?` and its ${b} crown${b>1?'s':''}`:''}.`)}
+  /* Voice buys orders and fleet limit once a round, before the first turn. Everybody decides at the same time. */
+  async spend(){const G=this.G,L=G.order.filter(p=>spendable(G,p)),get=p=>this.a(p).spend(G,p),got=new Map(),men=L.filter(p=>!G.pl[p].ai);
+    for(const p of L)if(G.pl[p].ai)got.set(p,await get(p));
+    if(this.agent&&this.agent.par&&men.length>1)(await Promise.all(men.map(get))).forEach((v,i)=>got.set(men[i],v));else for(const p of men){got.set(p,await get(p));if(this.stop)return}
+    if(this.stop)return;G.phase='act';
+    for(const p of L){const x=G.pl[p],v=got.get(p)||{};let o=0,c=0;while(o<(v.o||0)&&canPay(G,p,'voice',orderCost(G,p))){pay(G,p,'voice',orderCost(G,p));x.orders++;x.st.bo=(x.st.bo||0)+1;o++}
+      while(c<(v.c||0)&&x.cap<8&&canPay(G,p,'voice',capCost(G,p))){pay(G,p,'voice',capCost(G,p));x.cap++;c++}
+      if(o||c){const t=[o?`bought ${o>1?o+' orders':'an order'}`:'',c?`raised THEIR fleet limit to ${cap(G,p)}`:''].filter(Boolean).join(' and ');await this.say(p,()=>`${nm(G,p)} ${t.replace('THEIR',nm(G,p)==='You'?'your':'their')}.`);if(this.stop)return}}}
   async act(){const G=this.G;if(G.pl.every(p=>p.passed)){if(G.laws.includes('escort'))for(let p=0;p<G.pl.length;p++)for(const h of alone(G,p)){const k=listU(G.sys[h].fl.u);G.sys[h].fl=null;await this.say(p,()=>`${nm(G,p)} lost ${k}, left alone at ${place(G,h)}.`,h);if(this.stop)return}G.phase='dusk';G.dskq=[...G.order];return}
     const p=G.order[G.turn%G.order.length];if(G.pl[p].passed){G.turn++;return}
     if(G.pl[p].ai&&!G.auto)for(const me of humans(G)){await this.approach(p,me);if(this.stop)return}
     let a=await this.a(p).turn(G,p);if(this.stop)return;
     if(G.pl[p].ai){const k=G.round+':'+G.turn+':'+JSON.stringify(a);this.rep=this.last===k?(this.rep||0)+1:0;this.last=k;if(this.rep>4){const m=G.pl[p].man.find(m=>!G.pl[p].used.includes(m));a=m?{t:'mandate',id:m}:{t:'pass'}}}const again=await this.doAction(p,a);if(this.stop||G.phase==='over')return;if(!again)G.turn++}
-  async doAction(p,a){const G=this.G,x=G.pl[p];
+  async doAction(p,a){const G=this.G,x=G.pl[p];delete x.st.no;
     if(a.t==='pass'){if(x.used.length<x.man.length)return true;x.passed=true;await this.say(p,()=>`${nm(G,p)} passed for the round.`);return false}
-    if(a.t==='buy'){const oc=orderCost(G,p),cc=capCost(G,p);if(a.w==='order'&&canPay(G,p,'voice',oc)){pay(G,p,'voice',oc);x.orders++;x.st.bo=(x.st.bo||0)+1}else if(a.w==='cap'&&x.cap<8&&canPay(G,p,'voice',cc)){pay(G,p,'voice',cc);x.cap++}return true}
     if(a.t==='power'){await this.power(p,a.v);return true}
     if(a.t==='sic'){if(x.crowns>=3&&a.q!==a.at&&a.at!==p){x.crowns-=3;G.pl[a.q].crowns+=3;G.grudge[a.q+'-'+a.at]=(G.grudge[a.q+'-'+a.at]||0)+5;await this.say(p,()=>`${nm(G,p)} paid ${fac(G,a.q).n} to turn on ${nm(G,a.at)==='You'?'you':fac(G,a.at).n}.`)}return true}
     /* another person has to agree to a truce */
@@ -450,8 +476,19 @@ class Game{
     if(a.t==='mandate'){if(!x.man.includes(a.id)||x.used.includes(a.id))return true;x.used.push(a.id);await this.mandate(p,a.id);return false}
     if(a.t==='campaign'){const s=G.sys[a.hex];if((x.orders<1&&!drifts(G,p,a.hex,a.moves))||s.lit.includes(p)||checkMoves(G,p,a.hex,a.moves))return true;
       if(s.fl&&s.fl.o!==p&&barred(G,p,s.fl.o))return true;
-      await this.campaign(p,a.hex,a.moves);if(has(G,p,'twin')&&!x.st.twin&&G.phase!=='over'){x.st.twin=1;return true}return false}
+      const dl={hold:new Set(),mute:new Set(),quit:null};
+      if(a.deals&&a.deals.length){const L=dealsFor(G,p,a.hex,a.moves).map(d=>{const z=a.deals.find(z=>z.k===d.k&&z.q===d.q);return z&&(!d.no||d.no===SURE)&&z.c>=d.c-3?{...d,c:z.c}:null}).filter(Boolean),c=L.reduce((t,d)=>t+d.c,0);if(c>x.crowns)return true;
+        for(const d of L)if(!G.pl[d.q].ai){if((x.st.ask||0)>=2)return true;x.st.ask=(x.st.ask||0)+1;const yes=await this.agent.offer(G,{t:d.k,p,to:d.q,h:a.hex,c:d.c,n:d.n,ask:1});if(this.stop)return;if(!yes){x.st.no=d.q;await this.say(d.q,()=>`${nm(G,d.q)} turned down ${nm(G,p)==='You'?'your':fac(G,p).n+'’s'} money.`);return true}}
+        for(const d of L){this.paid(p,d.q,d.c);if(d.k==='quit')dl.quit=d.q;else dl[d.k].add(d.q);await this.say(p,()=>`${nm(G,p)} paid ${nm(G,d.q)==='You'?'you':fac(G,d.q).n} ${d.c} crowns to ${d.k==='quit'?'leave':d.k==='mute'?`hold ${nm(G,d.q)==='You'?'your':'their'} Batteries’ fire at`:`hold ${nm(G,d.q)==='You'?'your':'their'} Lighthouse Guns’ fire at`} ${place(G,a.hex)}.`,a.hex);if(this.stop)return}}
+      await this.campaign(p,a.hex,a.moves,dl);if(has(G,p,'twin')&&!x.st.twin&&G.phase!=='over'){x.st.twin=1;return true}return false}
     return true}
+  paid(p,q,c){this.G.pl[p].crowns-=c;this.G.pl[q].crowns+=c}
+  /* a computer on its way in offers money. People are only interrupted once a round by each of them. */
+  async tempt(p,q,k,to,n,o){const G=this.G,x=G.pl[p],y=G.pl[q];if(!x.ai||x.st.lure)return false;const dw=o.dw||0,c=bribe(G,p,q,k,to,n,dw);if(x.crowns<c+(y.ai?2:0)||rnd(G)>(k==='quit'?.4:.45))return false;
+    if(y.ai){if(!willTruce(G,p,q)||rnd(G)<.35)return false}else{x.st.lure=1;if(!await this.agent.offer(G,{t:k,p,to:q,h:to,c,n,dw,u:o.u}))return false;if(this.stop)return false}
+    this.paid(p,q,c);await this.say(p,()=>`${nm(G,p)} paid ${nm(G,q)==='You'?'you':fac(G,q).n} ${c} crowns to ${k==='quit'?'leave':`hold ${nm(G,q)==='You'?'your':'their'} fire at`} ${place(G,to)}.`,to);return true}
+  /* the paid-off fleet goes */
+  async withdraw(q,to){const G=this.G,s=G.sys[to],o=escapes(G,q,to,s.fl.u);if(!o.length)return;let h=o[0];if(o.length>1&&!G.pl[q].ai){h=await this.a(q).choose(G,q,'flee',o);if(this.stop)return;if(!o.includes(h))h=o[0]}this.flee({u:s.fl.u,hurt:s.fl.hurt||0},to,q,h);await this.say(q,()=>`${nm(G,q)} withdrew to ${place(G,h)}.`,h)}
   async power(p,v){const G=this.G,x=G.pl[p];if(!powerTargets(G,p).includes(v))return;
     if(x.f==='tallow'){const w=G.worlds[v],c=buyCost(w);if(x.crowns<c)return;x.crowns-=c;w.o=p;x.st.pow=1;await this.say(p,()=>`${nm(G,p)} bought ${w.n} for ${c} crowns.`,w.s)}
     if(x.f==='choir'){const y=G.sys[v],o=y.fl.o;y.lit.push(o);x.st.pow=1;G.grudge[o+'-'+p]=(G.grudge[o+'-'+p]||0)+2;await this.say(p,()=>`${nm(G,p)} silenced ${nm(G,o)==='You'?'your':fac(G,o).n+'’s'} fleet at ${place(G,v)} until dawn.`,v)}
@@ -492,10 +529,11 @@ class Game{
     await this.say(p,()=>`${nm(G,p)} played ${g.n}.${typeof t==='function'?t():t}`,h)}
   /* ----- mandates ----- */
   async mandate(p,id){const G=this.G,x=G.pl[p],me=this.a(p);await this.say(p,()=>`${nm(G,p)} used the ${MANDATES[id].n} mandate.`);
-    if(id===1){draw(G,p,2);G.first=p}
+    if(id===1){draw(G,p,2);G.first=p;G.harb=1}
     if(id===2){x.orders+=2;x.cap=Math.min(8,x.cap+1)}
     if(id===3)x.crowns+=5;
-    if(id===4){let w=await me.place(G,p,'yard');if(w!=null){G.worlds[w].yard=1;log(G,p,()=>`${nm(G,p)} raised a Yard on ${G.worlds[w].n}.`)}w=await me.place(G,p,'battery');if(w!=null){G.worlds[w].bat++;log(G,p,()=>`${nm(G,p)} raised a Battery on ${G.worlds[w].n}.`)}}
+    if(id===4){let w=await me.place(G,p,'yard'),shut=null;if(this.stop)return;if(w!=null&&yardsOf(G,p).length>=MAXY){const o=yardsOf(G,p).filter(i=>!G.worlds[i].home);shut=o.length>1?await me.choose(G,p,'close',o):o[0];if(this.stop)return;if(!o.includes(shut))w=null;else{G.worlds[shut].yard=0;log(G,p,()=>`${nm(G,p)} closed the Yard on ${G.worlds[shut].n}.`)}}
+      if(w!=null){G.worlds[w].yard=1;log(G,p,()=>`${nm(G,p)} raised a Yard on ${G.worlds[w].n}.`)}w=await me.place(G,p,'battery');if(w!=null){G.worlds[w].bat++;log(G,p,()=>`${nm(G,p)} raised a Battery on ${G.worlds[w].n}.`)}}
     if(id===5){x.forge+=3;await this.freeBuild(p)}
     if(id===6){await this.research(p,0);if([...Object.keys(TECH)].some(t=>canTech(G,p,t))&&canPay(G,p,'forge',techCost(G,5)))await this.research(p,techCost(G,5))}
     if(id===7){drawVow(G,p);const o=G.goals.filter(g=>canScore(G,p,g.id)&&!g.by.includes(p)).map(g=>g.id);if(o.length){const g=await me.score(G,p,o,'public');if(g)this.score(p,g)}if(lampOwner(G)===p&&G.phase!=='over')gain(G,p,1,'keeping the Mother Lamp')}
@@ -513,7 +551,7 @@ class Game{
     pay(G,p,'forge',buildCost(G,p,u));if(u.warden){if(w)w.w+=u.warden;else add(s.fl.u,'warden',u.warden)}for(const k of SPACE)if(u[k]){s.fl=s.fl||{o:p,u:{}};add(s.fl.u,k,u[k])}this.tidy(h);
     await this.say(p,()=>`${nm(G,p)} built ${listU(u)} ${w?`at ${w.n}`:`aboard the ${fac(G,p).flag.n}`}.`,h)}
   /* ----- campaigns ----- */
-  async campaign(p,to,moves){const G=this.G,x=G.pl[p],s=G.sys[to];if(drifts(G,p,to,moves))x.st.drift=1;else x.orders--;s.lit.push(p);
+  async campaign(p,to,moves,dl={hold:new Set(),mute:new Set(),quit:null}){const G=this.G,x=G.pl[p],s=G.sys[to];if(drifts(G,p,to,moves))x.st.drift=1;else x.orders--;s.lit.push(p);
     const u={},H={n:0};for(const m of moves){const f=G.sys[m.from],hm=hurtOf(G,p,m);if(hm){H.n+=hm;f.fl.hurt-=hm}for(const k in m.u){let n=m.u[k];if(!n)continue;add(u,k,n);
         if(k==='warden'){if(f.fl&&f.fl.o===p&&f.fl.u.warden){const t=Math.min(n,f.fl.u.warden);add(f.fl.u,'warden',-t);n-=t}
           const ws=f.w.map(i=>G.worlds[i]).filter(w=>w.o===p).sort((a,b)=>b.w-a.w);while(n>0){ws.sort((a,b)=>b.w-a.w);if(!ws[0]||!ws[0].w)break;ws[0].w--;n--}}
@@ -524,18 +562,26 @@ class Game{
     if(s.dark&&(sum(u)||present(G,p,to))){if(!has(G,p,'charts')){let lost={};for(const k of SHIPS)for(let i=(u[k]||0);i>0;i--)if(rnd(G)<.1){add(u,k,-1);add(lost,k,1)}
         if(sum(lost))await this.say(p,`The dark swallowed ${listU(lost)}.`,to);this.fit(p,u);H.n=Math.min(H.n,armour(G,p,u))}
       if(up()||present(G,p,to)){s.dark=false;x.crowns+=2;x.relit++;await this.say(p,()=>`${nm(G,p)} relit the system and found 2 crowns.`,to)}}
+    // a fleet that has been paid to go, or that a computer would rather pay than fight
+    if(up()&&s.fl&&s.fl.o!==p){const q=s.fl.o;if(dl.quit===q){await this.withdraw(q,to);if(this.stop)return}
+      else if(G.pl[p].ai&&!G.pl[p].st.lure&&s.homeOf!==q&&!(to===LAMP&&lampOwner(G)===q)&&escapes(G,q,to,s.fl.u).length){const dw=1-simSpace(u,modsFor(G,p,to,false),s.fl.u,modsFor(G,q,to,true),40,batteries(G,to,p)*batDice(G),H.n,s.fl.hurt||0);if(dw>.12&&dw<.6&&await this.tempt(p,q,'quit',to,0,{dw,u}))await this.withdraw(q,to);if(this.stop)return}}
     // False Colours
     if(up()&&s.fl&&s.fl.o!==p&&G.pl[s.fl.o].gambits.includes('slip')){const q=s.fl.o,o=escapes(G,q,to,s.fl.u);if(o.length){const h=await this.a(q).react(G,q,'slip',{p,hex:to,u,opts:o});if(this.stop)return;
         if(h!=null&&h!==false&&o.includes(h)){const y=G.pl[q];y.gambits.splice(y.gambits.indexOf('slip'),1);if(!await this.nope(q,'slip')){this.flee({u:s.fl.u,hurt:s.fl.hurt||0},to,q,h);await this.say(q,()=>`${nm(G,q)} played False Colours, and slipped away to ${place(G,h)}.`,h)}if(this.stop)return}}}
     // batteries fire once a campaign: as you arrive, or back at you if you bombard from orbit
     const cold=has(G,p,'cold')?2:0,safe=has(G,p,'codes'),fired=new Set();
-    if(!safe)for(const wi of s.w){const w=G.worlds[wi];if(up()&&w.o>=0&&w.o!==p&&w.bat){fired.add(wi);await this.volley(p,u,to,w,w.bat,6+cold,false,H);if(this.stop)return}}
-    if(!safe&&!s.dark&&up())for(const h of NB[to]){if(G.sys[h].dark)continue;for(const wi of G.sys[h].w){const w=G.worlds[wi];if(!up()||w.o<0||w.o===p||!w.bat||!has(G,w.o,'light')||truced(G,p,w.o))continue;const sh=w.bat-(w.shot||0);if(sh<=0)continue;w.shot=w.bat;await this.volley(p,u,to,w,sh,7+cold,true,H);if(this.stop)return}}
+    if(!safe)for(const wi of s.w){const w=G.worlds[wi];if(up()&&w.o>=0&&w.o!==p&&w.bat){fired.add(wi);if(!dl.mute.has(w.o)&&G.pl[p].ai&&!dl.tried){dl.tried=1;if(await this.tempt(p,w.o,'mute',to,batteries(G,to,p),{u}))dl.mute.add(w.o);if(this.stop)return}if(dl.mute.has(w.o))continue;await this.volley(p,u,to,w,w.bat,6+cold,false,H);if(this.stop)return}}
+    if(up())for(const[q,L]of gunsOn(G,p,to)){if(!up())break;if(dl.hold.has(q))continue;const n=L.reduce((a,z)=>a+z[1],0),c=bribe(G,p,q,'hold',to,n),X=G.pl[p],Y=G.pl[q];let pay_=0;
+      if(X.ai&&X.crowns>=c+(Y.ai?2:0)&&rnd(G)<.45&&(!Y.ai||(willTruce(G,p,q)&&rnd(G)<.6)))pay_=c;
+      const fire=Y.ai?!pay_&&await AI.fire(G,q,{p,h:to}):await this.agent.fire(G,{to:q,p,h:to,u,n,need:7+cold,c:pay_,w:L[0][0]});if(this.stop)return;
+      if(!fire){if(pay_)this.paid(p,q,pay_);await this.say(q,()=>`${nm(G,q)} held ${nm(G,q)==='You'?'your':'their'} fire${pay_?`, for ${pay_} crown${pay_>1?'s':''}`:''}.`,to);if(this.stop)return;continue}
+      if(!ownersAt(G,to).has(q)){G.grudge[p+'-'+q]=(G.grudge[p+'-'+q]||0)+1}
+      for(const[wi,k]of L){if(!up())break;const w=G.worlds[wi];w.shot=w.bat;await this.volley(p,u,to,w,k,7+cold,true,H);if(this.stop)return}}
     let ok=true;
     if(s.fl&&s.fl.o!==p){if(up())ok=await this.battle(p,u,to,H);else ok=false}
     else if(sum(u)){if(s.fl){for(const k in u)add(s.fl.u,k,u[k]);s.fl.hurt=(s.fl.hurt||0)+H.n}else s.fl={o:p,u,hurt:H.n}}
     if(this.stop||G.phase==='over')return;this.tidy(to);
-    if(ok&&s.fl&&s.fl.o===p){await this.siege(p,to,fired);if(this.stop)return;if(s.fl&&s.fl.o===p&&canLand(G,p,to))await this.landing(p,to);s.w.forEach(w=>{delete G.worlds[w].shelled})}
+    if(ok&&s.fl&&s.fl.o===p){await this.siege(p,to,fired,dl.mute);if(this.stop)return;if(s.fl&&s.fl.o===p&&canLand(G,p,to))await this.landing(p,to);s.w.forEach(w=>{delete G.worlds[w].shelled})}
     if(this.stop||G.phase==='over')return;
     if(!(s.fl&&s.fl.o!==p))await this.build(p,to);
     this.tidy(to)}
@@ -546,8 +592,8 @@ class Game{
     if(human&&this.agent.battleEnd)await this.agent.battleEnd(G,B);if(this.stop)return;const nmB=far?'Lighthouse Guns':'Batteries';
     await this.say(q,sum(l)?`${nmB} on ${w.n} destroyed ${listU(l)}.`:h?`${nmB} on ${w.n} struck armour.`:`${nmB} on ${w.n} fired and missed.`,to)}
   /* whoever owns the sky shells every hostile garrison below, landing or not */
-  async siege(p,h,fired=new Set()){const G=this.G,s=G.sys[h],T=sieged(G,p,h);if(!T.length)return;
-    const bats=has(G,p,'codes')?[]:T.filter(i=>G.worlds[i].o>=0&&G.worlds[i].bat&&!fired.has(i));
+  async siege(p,h,fired=new Set(),quiet=new Set()){const G=this.G,s=G.sys[h],T=sieged(G,p,h);if(!T.length)return;
+    const bats=has(G,p,'codes')?[]:T.filter(i=>G.worlds[i].o>=0&&G.worlds[i].bat&&!fired.has(i)&&!quiet.has(G.worlds[i].o));
     if(bats.length){const ok=await this.a(p).siege(G,p,h,bats);if(this.stop||!ok)return;for(const wi of bats){const w=G.worlds[wi],H={n:s.fl.hurt||0};await this.volley(p,s.fl.u,h,w,w.bat,6+(has(G,p,'cold')?2:0),false,H,true);if(this.stop)return;s.fl.hurt=H.n;this.tidy(h);if(!s.fl||s.fl.o!==p)return}}
     for(const wi of T){const w=G.worlds[wi],u=s.fl.u;if(!gunDice(u,worn(G,p)))return;const q=w.o,human=!G.pl[p].ai||(q>=0&&!G.pl[q].ai),d=[];for(const k of ['cathedral','flag','bastion'])for(let i=0;i<(u[k]||0)*(k==='cathedral'&&!worn(G,p)?4:2);i++){const v=d10(G);d.push({k,v,h:v>=6})}
       const hit=d.filter(z=>z.h).length,k=Math.min(hit,w.w),B={kind:'siege',hex:h,w:wi,need:6,round:0,A:{p,u,m:modsFor(G,p,h,false),arm:{left:Math.max(0,armour(G,p,u)-(s.fl.hurt||0)),worn:worn(G,p)}},D:{p:q,u:{warden:w.w}},lost:[{},{}],rolls:[d,[]],hits:[hit,0],pre:[],had:w.w};
@@ -595,9 +641,9 @@ class Game{
     let win=null;if(fled===1||(alive(A)&&!alive(D)))win=0;else if(fled===0||(alive(D)&&!alive(A)))win=1;
     if(fled!=null)B.fled=fled;B.win=win;
     if(win===0){this.fit(p,A.u);s.fl={o:p,u:A.u,hurt:Math.max(0,all(A)-A.arm.left)}}else if(win===1){if(D.u&&alive(D))s.fl.hurt=Math.max(0,all(D)-D.arm.left);else s.fl=null}else s.fl=null;let copy=null;
-    if(win!=null&&fled==null){const W=win?q:p;G.pl[W].st.won=(G.pl[W].st.won||0)+1;{const L=win?p:q,z=G.pl[W],y=G.pl[L];if(G.laws.includes('bonds')){z.crowns+=2;B.end='War Bonds paid 2 crowns.'}if(s.fl&&s.fl.u.flag){if(z.f==='tallow'&&y.crowns){const c=Math.min(2,y.crowns);y.crowns-=c;z.crowns+=c;B.end=(B.end?B.end+' ':'')+`Paid in Full took ${c} crown${c>1?'s':''}.`}if(z.f==='marg'&&!z.st.copy){const o=y.tech.filter(t=>!TECH[t].f&&!z.tech.includes(t));if(o.length)copy={W,o}}}}if(G.pl[W].f==='ossuary'&&s.fl){const L=B.lost[1-win];G.pl[W].crowns+=nShips(L);const k=['bastion','hauler','lancer','cutter'].find(k=>L[k]);if(k||L.cathedral||L.flag){const g=k||'bastion';if(size(G,W,s.fl.u)<cap(G,W)){add(s.fl.u,g,1);B.raised=g}}}}
+    if(win!=null&&fled==null){const W=win?q:p;G.pl[W].st.won=(G.pl[W].st.won||0)+1;{const L=win?p:q,z=G.pl[W],y=G.pl[L];if(G.laws.includes('bonds')){z.crowns+=2;B.end='War Bonds paid 2 crowns.'}if(s.fl&&s.fl.u.flag){if(z.f==='tallow'&&y.crowns){const c=Math.min(2,y.crowns);y.crowns-=c;z.crowns+=c;B.end=(B.end?B.end+' ':'')+`Paid in Full took ${c} crown${c>1?'s':''}.`}if(z.f==='marg'&&!z.st.copy){const o=y.tech.filter(t=>!TECH[t].f&&!z.tech.includes(t));if(o.length)copy={W,o}}}}if(G.pl[W].f==='ossuary'&&s.fl){const L=B.lost[1-win];G.pl[W].crowns+=nShips(L)+2;const k=['bastion','hauler','lancer','cutter'].find(k=>L[k]);if(k||L.cathedral||L.flag){const g=k||'bastion';if(size(G,W,s.fl.u)<cap(G,W)){add(s.fl.u,g,1);B.raised=g}}}}
     [[p,0],[q,1]].forEach(([z,i])=>{const y=G.pl[z];if(y.f==='murmur')y.st.skl=(y.st.skl||0)+(B.lost[i].skiff||0)});
-    G.pl.forEach((y,z)=>{if(y.f==='verdig'&&z!==p&&z!==q&&(y.st.arms||0)<3){y.st.arms=(y.st.arms||0)+1;y.crowns++}});
+    G.pl.forEach((y,z)=>{if(y.f==='verdig'&&z!==p&&z!==q&&(y.st.arms||0)<2){y.st.arms=(y.st.arms||0)+1;y.crowns++}});
     [[p,0],[q,1]].forEach(([z,i])=>{if(has(G,z,'graft'))for(const k of SHIPS)for(let j=0;j<(B.lost[i][k]||0);j++)if(d10(G)>=7)(G.pl[z].back=G.pl[z].back||[]).push(k)});
     note(G,'bat',{h:to,n:s.w.length?G.worlds[s.w[0]].n:place(G,to),p,q,win,u:B.u0,l:[some(B.lost[0]),some(B.lost[1])],...(fled!=null?{fled}:{})});if(human&&this.agent.battleEnd)await this.agent.battleEnd(G,B);if(this.stop)return false;
     if(copy){const t=copy.o.length>1?await this.a(copy.W).choose(G,copy.W,'copy',copy.o):copy.o[0];if(this.stop)return false;if(copy.o.includes(t)){const z=G.pl[copy.W];z.tech.push(t);z.st.copy=1;await this.say(copy.W,()=>`${nm(G,copy.W)} copied ${TECH[t].n} from the wreckage.`)}}
@@ -625,7 +671,7 @@ class Game{
         if(n>0&&has(G,p,'triage'))n+=Math.floor((n0-n)/2);if(n<=0&&w.w>0&&q>=0&&has(G,q,'triage'))w.w+=Math.floor((had-w.w)/2);
         B.win=n>0?0:1;if(human&&this.agent.battleEnd)await this.agent.battleEnd(G,B)}
       {const hm=G.sys[h].homeOf;if(had>0||q>=0||n>0&&+wi===G.sys[LAMP].w[0])note(G,'gnd',{n:w.n,p,q,win:n>0?0:1,l:[some({warden:n0-n}),some({warden:n>0?had:had-w.w})],...(hm!=null?{home:hm}:{})})}
-      if(n>0){w.o=p;w.w=0;{const k=settle(w,n);if(k)add(x,'warden',k)}if(G.pl[p].f==='thorn'){settle(w,Math.ceil((had+(w.shelled||0))/2));if(q<0&&!G.pl[p].st.thorn){settle(w,1);G.pl[p].st.thorn=1}}if(q>=0&&isNoon(G,p)&&!G.pl[p].st.noon){G.pl[p].st.noon=1;G.pl[p].orders++;G.pl[p].crowns++}w.yard=0;w.bat=0;if(q>=0){if(has(G,p,'seize')){const c=Math.min(4,G.pl[q].crowns);G.pl[q].crowns-=c;G.pl[p].crowns+=c}G.pl[p].st.took=(G.pl[p].st.took||0)+1;G.grudge[q+'-'+p]=(G.grudge[q+'-'+p]||0)+2}
+      if(n>0){w.o=p;w.w=0;{const k=settle(w,n);if(k)add(x,'warden',k)}if(G.pl[p].f==='thorn'){settle(w,Math.floor((had+(w.shelled||0))/2));if(q<0&&!G.pl[p].st.thorn){settle(w,2);G.pl[p].st.thorn=1}}if(q>=0&&isNoon(G,p)&&!G.pl[p].st.noon){G.pl[p].st.noon=1;G.pl[p].orders++;G.pl[p].crowns+=2}w.yard=0;w.bat=0;if(q>=0){if(has(G,p,'seize')){const c=Math.min(4,G.pl[q].crowns);G.pl[q].crowns-=c;G.pl[p].crowns+=c}G.pl[p].st.took=(G.pl[p].st.took||0)+1;G.grudge[q+'-'+p]=(G.grudge[q+'-'+p]||0)+2}
         const t=()=>`${nm(G,p)} took ${w.n}${q>=0?` from ${nm(G,q)==='You'?'you':fac(G,q).n}`:''}${had&&n0>n?`, losing ${n0-n} Keeper${n0-n===1?'':'s'}`:''}.`;await this.say(p,t,h);
         if(wi==G.sys[LAMP].w[0]&&!G.lampOnce){G.lampOnce=1;gain(G,p,1,'reaching the Mother Lamp first');if(G.phase==='over')return}
         const oldFl=s.fl;}
@@ -668,13 +714,16 @@ function escapes(G,p,to,u){return NB[to].filter(h=>{const t=G.sys[h];return t.k!
 const sieged=(G,p,h)=>{const s=G.sys[h];return s.fl&&s.fl.o===p&&gunDice(s.fl.u,worn(G,p))?s.w.filter(i=>{const w=G.worlds[i];return w.o!==p&&w.w>0&&!(w.o>=0&&barred(G,p,w.o))}):[]};
 /* anything to land: Keepers aboard, or Keepers here to lift onto another world */
 const canLand=(G,p,h)=>{const s=G.sys[h];if(!s.fl||s.fl.o!==p||!s.w.length)return false;return !!s.fl.u.warden||(lodge(G,p,s.fl.u)>0&&s.w.some(i=>G.worlds[i].o===p&&G.worlds[i].w>0)&&s.w.some(i=>G.worlds[i].o!==p))};
-const placeable=(G,p,k)=>G.worlds.map((w,i)=>i).filter(i=>G.worlds[i].o===p&&(k==='yard'?!G.worlds[i].yard&&G.worlds[i].k!=='lamp':!G.laws.includes('ban')&&batsAt(G,G.worlds[i].s,p)<2&&myWorlds(G,p).reduce((a,w)=>a+w.bat,0)<4));
+/* three Yards at most, and three Coronas. With three, a Yard can only be moved. */
+const MAXY=3,MAXC=3,yardsOf=(G,p)=>G.worlds.map((w,i)=>i).filter(i=>G.worlds[i].o===p&&G.worlds[i].yard),coronas=(G,p)=>G.sys.reduce((a,s)=>a+(s.fl&&s.fl.o===p?s.fl.u.cathedral||0:0),0);
+const placeable=(G,p,k)=>k==='yard'&&yardsOf(G,p).length>=MAXY&&!yardsOf(G,p).some(i=>!G.worlds[i].home)?[]:G.worlds.map((w,i)=>i).filter(i=>G.worlds[i].o===p&&(k==='yard'?!G.worlds[i].yard&&G.worlds[i].k!=='lamp':!G.laws.includes('ban')&&batsAt(G,G.worlds[i].s,p)<2&&myWorlds(G,p).reduce((a,w)=>a+w.bat,0)<4));
 const batsAt=(G,h,p)=>G.sys[h].w.reduce((a,w)=>a+(G.worlds[w].o===p?G.worlds[w].bat:0),0);
 const buildLimit=(G,p,w)=>(w?w.f:1)+3+(has(G,p,'slips')?3:0);
 /* units that use up a Yard's limit */
 const counted=(G,p,u)=>sum(u)-(has(G,p,'prefab')?(u.skiff||0)+(u.warden||0):0);
 function checkBuild(G,p,h,u,lim){const s=G.sys[h];if(u.warden){const w=s.w.map(i=>G.worlds[i]).find(w=>w.o===p&&w.yard);if(w&&w.w+u.warden>wardenCap(w))return `${w.n} can only feed ${wardenCap(w)} Keepers.`;if(!w){const f=s.fl?{...s.fl.u}:{};for(const k in u)add(f,k,u[k]);if((f.warden||0)>lodge(G,p,f))return 'Not enough berths for those Keepers.'}}
   if(u.flag&&(u.flag>1||hasFlag(G,p)))return 'You can only have one flagship at a time.';
+  if(u.cathedral&&coronas(G,p)+u.cathedral>MAXC)return `You can only have ${MAXC} Coronas at a time.`;
   if(counted(G,p,u)>lim)return `This Yard builds ${lim} units at a time.`;if(!canPay(G,p,'forge',buildCost(G,p,u)))return 'Not enough Forge.';
   const f=s.fl&&s.fl.o===p?{...s.fl.u}:{};for(const k of SPACE)if(u[k])add(f,k,u[k]);if((nShips(u)||u.skiff)&&size(G,p,f)>cap(G,p))return `Your fleet limit is ${cap(G,p)} per system.${loose(G,p,f)?' Torches without a berth count.':''}`;if(u.cathedral&&!has(G,p,'plans'))return 'Needs Corona Plans.';
   return null}
@@ -701,7 +750,7 @@ const FAST=['v1','v2','v10','v11','v12','v4'];
 const AI={
   async tile(G,p){const H=G.hands[p],home=G.pl[p].home;let best=null;const lead=G.pl.map((q,i)=>i).filter(i=>i!==p);
     H.forEach((t,i)=>{const v=tileVal(t);for(const h of tileSpots(G,t)){const d=dist(h,home),e=Math.min(...lead.map(q=>dist(h,G.pl[q].home)));const pull=(e-d)*.5+(d<=2?1.2:0);const sc=v*pull*.5+(v<0?-pull*1.2:0)+(t.k==='well'&&d<=2?.6:0)+Math.random()*.9;if(!best||sc>best.sc)best={sc,i,h}}});return best&&{i:best.i,h:best.h}},
-  async draft(G,p,pool){const x=G.pl[p],lv=skill(G,p);const mine=scorable(G,p).reduce((a,id)=>Math.max(a,GOALS[id].pt),0);const v={1:1.5,2:4,3:3,4:(myWorlds(G,p).length>3?2.2:1)+wantsVow(G,p,'v6')*1.4,5:2.6,6:3.6-x.tech.length*.25,7:lampOwner(G)===p?6+mine:mine?3+mine*1.2:G.round>3?2.2:1};
+  async draft(G,p,pool){const x=G.pl[p],lv=skill(G,p);const mine=scorable(G,p).reduce((a,id)=>Math.max(a,GOALS[id].pt),0);const v={1:G.first===p?1.5:1.7+Math.min(3,((G.held||{}).n||1)*.7)+(tops(G).includes(G.first)?.5:0),2:4,3:3,4:(myWorlds(G,p).length>3?2.2:1)+wantsVow(G,p,'v6')*1.4,5:2.6,6:3.6-x.tech.length*.25,7:lampOwner(G)===p?6+mine:mine?3+mine*1.2:G.round>3?2.2:1};
     if(x.glory>=G.target-3)v[7]+=2;
     /* what would each mandate hand to whoever picks after me? */
     if(pool.includes(7)){const later=[...new Set(G.dq.slice(1))].filter(q=>q!==p);let w=0;later.forEach((q,i)=>{const pts=(lampOwner(G)===q?1:0)+scorable(G,q).reduce((a,id)=>Math.max(a,GOALS[id].pt),0);if(pts)w=Math.max(w,alarm(G,p,q,pts)*(i===0?1:.45))});v[7]+=w*NERVE[lv]}
@@ -750,8 +799,6 @@ const AI={
       if(g==='spare')return{t:'gambit',id:g,v:x.orders<2?'order':yards(G,p).length&&Math.random()<.5?'forge':'order'};
       if(g==='dead'&&G.round>1){const c=G.worlds.map((w,i)=>i).filter(i=>G.worlds[i].o>=0&&G.worlds[i].o!==p&&!truced(G,p,G.worlds[i].o)&&G.worlds[i].dead!==G.round+1).sort((a,b)=>{const s=i=>G.worlds[i].f*1.1+G.worlds[i].v*.8+G.pl[G.worlds[i].o].glory*.5;return s(b)-s(a)});if(c.length)return{t:'gambit',id:g,w:c[0]}}
       if(g==='rats'){const c=G.sys.filter(s=>s.fl&&s.fl.o!==p&&!truced(G,p,s.fl.o)&&['hauler','lancer','cutter'].some(k=>s.fl.u[k]));c.sort((a,b)=>(G.pl[b.fl.o].glory-G.pl[a.fl.o].glory)+((b.fl.u.hauler||0)-(a.fl.u.hauler||0))*.5);if(c.length&&G.round>1)return{t:'gambit',id:g,hex:c[0].i}}}
-    const saveV=G.goals.some(g=>['a6','b6'].includes(g.id)&&!g.by.includes(p)&&x.voice+x.crowns>=GOALS[g.id].pay[1]-1);
-    if(!saveV){const nearCap=G.sys.some(s=>s.fl&&s.fl.o===p&&size(G,p,s.fl.u)>=cap(G,p)-1);if(x.voice>=capCost(G,p)&&x.cap<8&&nearCap)return{t:'buy',w:'cap'};if(x.voice>=orderCost(G,p)&&x.orders<2)return{t:'buy',w:'order'}}
     {const T=powerTargets(G,p);if(T.length&&(skill(G,p)||rnd(G)<.5)){
       if(x.f==='tallow'){const b=T.filter(i=>x.crowns>=buyCost(G.worlds[i])).sort((a,c)=>AI.wval(G,p,G.worlds[c])/buyCost(G.worlds[c])-AI.wval(G,p,G.worlds[a])/buyCost(G.worlds[a]))[0];if(b!=null)return{t:'power',v:b}}
       if(x.f==='choir'){const v=h=>{const f=G.sys[h].fl;return size(G,f.o,f.u)+(G.sys.some(z=>dist(z.i,h)===1&&present(G,p,z.i))?2:0)+G.pl[f.o].glory*.25};const b=T.sort((a,c)=>v(c)-v(a))[0];if(size(G,G.sys[b].fl.o,G.sys[b].fl.u)>=2)return{t:'power',v:b}}
@@ -762,8 +809,12 @@ const AI={
     un.sort((a,b)=>urg[b]-urg[a]);
     if(un.length&&(!best||urg[un[0]]>best.v||best.v<1))return{t:'mandate',id:un[0]};
     if(best&&best.v>.75)return best.a;if(un.length)return{t:'mandate',id:un[0]};return{t:'pass'}},
+  async spend(G,p){const x=G.pl[p],lv=skill(G,p),save=G.goals.find(g=>['a6','b6'].includes(g.id)&&!g.by.includes(p)&&x.voice+x.crowns>=GOALS[g.id].pay[1]-1);if(save||(!lv&&rnd(G)<.35))return null;
+    let v=x.voice,o=0,c=0;const env=x.man.includes(2)?1:0,big=G.sys.reduce((a,s)=>s.fl&&s.fl.o===p?Math.max(a,size(G,p,s.fl.u)):a,0),want=Math.min(8,Math.max(4,Math.min(big+1,3+Math.ceil(G.round*.6))));
+    const cb=()=>{const n=2*(x.cap+c);if(x.cap+c+env<want&&v>=n){v-=n;c++;return true}},ob=()=>{const n=5+2*o;if(v>=n&&x.orders+o+(env?2:0)<7){v-=n;o++;return true}};
+    cb();ob();if(v>=(G.round>1?12:6))ob()||cb();return o||c?{o,c}:null},
   async follow(G,p,id){const x=G.pl[p];if(id===2)return x.voice>=3&&x.orders<4&&!G.goals.some(g=>['a6','b6'].includes(g.id)&&!g.by.includes(p));if(id===6)return x.f==='marg'?x.orders>=1:x.orders>=2&&x.forge>=4;if(id===5)return x.orders>=3&&x.forge>=5;if(id===3)return x.orders>=4;if(id===1)return x.orders>=5;if(id===4)return x.orders>=4;if(id===7)return x.orders>=2&&G.round>2;return false},
-  async place(G,p,k){const c=placeable(G,p,k);if(!c.length)return null;return c.sort((a,b)=>{const s=w=>{const x=G.worlds[w];return k==='yard'?x.f*2-dist(x.s,LAMP)*.8+x.w*.3-(AI.threat(G,p,x.s)>2?2:0)-(G.sys[x.s].w.some(j=>G.worlds[j].yard)?9:0):AI.wval(G,p,x)*.4+AI.threat(G,p,x.s)-x.bat*2};return s(b)-s(a)})[0]},
+  async place(G,p,k){const c=placeable(G,p,k);if(!c.length)return null;if(k==='yard'){const Y=yardsOf(G,p);if(Y.length>=MAXY){const f=Math.min(...Y.filter(i=>!G.worlds[i].home).map(i=>G.worlds[i].f));const d=c.filter(i=>G.worlds[i].f>f+1);if(!d.length)return null;return d.sort((a,b)=>G.worlds[b].f-G.worlds[a].f)[0]}}return c.sort((a,b)=>{const s=w=>{const x=G.worlds[w];return k==='yard'?x.f*2-dist(x.s,LAMP)*.8+x.w*.3-(AI.threat(G,p,x.s)>2?2:0)-(G.sys[x.s].w.some(j=>G.worlds[j].yard)?9:0):AI.wval(G,p,x)*.4+AI.threat(G,p,x.s)-x.bat*2};return s(b)-s(a)})[0]},
   async yard(G,p,y){return y.slice().sort((a,b)=>{const s=h=>Math.max(...G.sys[h].w.map(w=>G.worlds[w].yard?G.worlds[w].f:0))+(3-dist(h,LAMP))*.6-(G.sys[h].fl?nShips(G.sys[h].fl.u):0)*.5;return s(b)-s(a)})[0]},
   async build(G,p,h,lim){const x=G.pl[p],s=G.sys[h],u={},home=s.w.map(w=>G.worlds[w]).filter(w=>w.o===p);const saveF=G.goals.find(g=>['a5','b5'].includes(g.id)&&!g.by.includes(p));let bud=x.forge+Math.max(0,x.crowns-4);if(saveF&&x.forge+x.crowns-GOALS[saveF.id].pay[1]>=0&&!x.st.furn)bud=x.forge+x.crowns-GOALS[saveF.id].pay[1];
     const fl=()=>{const f=s.fl&&s.fl.o===p?{...s.fl.u}:{};for(const k in u)if(k!=='warden')add(f,k,u[k]);return f};const tr=k=>{const c={...u};add(c,k,1);if(buildCost(G,p,c)>bud||checkBuild(G,p,h,c,lim))return false;if(k==='skiff'){const f=fl();add(f,'skiff',1);if(loose(G,p,f)>(freeSkiff(G,p)?3:0))return false}add(u,k,1);return true};
@@ -784,6 +835,8 @@ const AI={
     const lifted=Object.keys(l);for(const w of t){if(n<=0)break;const W=G.worlds[w];const use=W.w?Math.min(n,Math.ceil(W.w*2+1)):1;if(W.w&&simGround(G,p,use,W.o,W.w,0,30)<.35)continue;l[w]=use;n-=use}
     const took=Object.keys(l).filter(k=>l[k]>0);if(!took.length){for(const k of lifted)delete l[k]}
     else if(n>0){const k=took.sort((a,b)=>AI.wval(G,p,G.worlds[b])-AI.wval(G,p,G.worlds[a]))[0];if(k!=null&&(G.worlds[k].w||G.worlds[k].k==='lamp'||AI.threat(G,p,h)>1)){l[k]+=n;n=0}}return l},
+  /* fire the Lighthouse Guns at p? Not if they are off to hurt somebody who is further ahead */
+  async fire(G,q,o){if(!o){o=q;q=o.to;if(o.c)return false}const V=[...ownersAt(G,o.h)].filter(v=>v!==o.p&&v!==q),me=G.pl[q].glory,x=G.pl[o.p].glory;if(ownersAt(G,o.h).has(q))return true;if(!skill(G,q)&&rnd(G)<.3)return false;return !(V.some(v=>G.pl[v].glory>=Math.max(me,x)+2)&&(G.grudge[q+'-'+o.p]||0)<4)},
   /* shell a world whose Batteries will fire back? */
   async siege(G,p,h,bats){const f=G.sys[h].fl,b=bats.reduce((a,i)=>a+G.worlds[i].bat,0)*batDice(G),tough=armour(G,p,f.u)-(f.hurt||0);return gunDice(f.u,worn(G,p))*.5+tough*.5>=b*.5+.4},
   async shots(G,B,mx,i){const X=i?B.D:B.A,Y=i?B.A:B.D,x=G.pl[X.p],save=G.goals.some(g=>['a6','b6'].includes(g.id)&&!g.by.includes(X.p)&&x.voice+x.crowns>=GOALS[g.id].pay[1]);return Math.min(mx,save?0:x.voice+Math.max(0,x.crowns-3),nShips(Y.u)+(Y.u.skiff||0)+1)},
@@ -793,6 +846,7 @@ const AI={
     return false},
   async choose(G,p,kind,o){const by=f=>o.slice().sort((a,b)=>f(b)-f(a))[0];
     if(kind==='copy')return by(t=>{const i=PREF[G.pl[p].f].indexOf(t);return (i>=0?8-i:0)+TECH[t].l+Math.random()*.5});
+    if(kind==='flee')return o[0];if(kind==='close')return by(i=>-G.worlds[i].f);
     if(kind==='conduct'){const lead=tops(G);if(lead.includes(p)||lampOwner(G)===p)return p;return by(q=>q===p?force(G,p)*-.1+2:force(G,q)*.12+(G.grudge[q+'-'+p]||0)*.3)}
     if(kind==='trial')return by(i=>{const w=G.worlds[i];return w.o===p?-9:w.f+w.v+(w.k==='lamp'?9:0)+w.w*.4+G.pl[w.o].glory*.5+denies(G,p,w)});
     return o[0]},
@@ -804,8 +858,8 @@ const AI={
 };
 
 /* carry a game saved under the first rules into these */
-function migrate(G){if(G.v>=5)return G;if(G.v===3)G.v=4;if(G.v===4){G.v=5;const m={accord:'accord',kilns:'kilns',tides:'tides',sacred:'sacred',charter:'study'};G.laws=[...new Set(G.laws.map(l=>m[l]).filter(Boolean))];G.motions=shuffle(G,Object.keys(MOTIONS));const g={draught:'spare',loyal:'spare'};G.pl.forEach(p=>{p.gambits=p.gambits.map(k=>g[k]||k).filter(k=>GAMBITS[k])});G.gdeck=[];G.sys.forEach(s=>{if(s.fl){s.fl.hurt=0;if(G.phase!=='over')Game.prototype.tidy.call({G},s.i)}});return G}if(G.v===2){G.v=3;if(G.phase!=='over')G.sys.forEach(s=>{if(!s.fl)return;const p=s.fl.o,n=s.fl.u.skiff||0;if(!s.fl.u)return;Game.prototype.tidy.call({G},s.i);G.pl[p].crowns+=Math.floor((n-(s.fl?s.fl.u.skiff||0:0))/2)});return migrate(G)}
+function migrate(G){if(G.harb==null&&G.round>1)G.harb=1;if(G.v>=5)return G;if(G.v===3)G.v=4;if(G.v===4){G.v=5;const m={accord:'accord',kilns:'kilns',tides:'tides',sacred:'sacred',charter:'study'};G.laws=[...new Set(G.laws.map(l=>m[l]).filter(Boolean))];G.motions=shuffle(G,Object.keys(MOTIONS));const g={draught:'spare',loyal:'spare'};G.pl.forEach(p=>{p.gambits=p.gambits.map(k=>g[k]||k).filter(k=>GAMBITS[k])});G.gdeck=[];G.sys.forEach(s=>{if(s.fl){s.fl.hurt=0;if(G.phase!=='over')Game.prototype.tidy.call({G},s.i)}});return G}if(G.v===2){G.v=3;if(G.phase!=='over')G.sys.forEach(s=>{if(!s.fl)return;const p=s.fl.o,n=s.fl.u.skiff||0;if(!s.fl.u)return;Game.prototype.tidy.call({G},s.i);G.pl[p].crowns+=Math.floor((n-(s.fl?s.fl.u.skiff||0:0))/2)});return migrate(G)}
   G.v=2;for(const p of G.pl){p.back=[];if(!FACTIONS[p.f])p.f='tallow'}const seen=new Set([...G.goals.map(g=>g.id),...G.goalDeck]);const more=Object.keys(GOALS).filter(k=>!seen.has(k));G.goalDeck.push(...shuffle(G,more.filter(k=>GOALS[k].pt===1)),...shuffle(G,more.filter(k=>GOALS[k].pt===2)));G.names=[];return migrate(G)}
-const api={humans,read,HARD,PREF,skill,barred,isSafe,unclaimed,drifts,motionEv,hasFlag,berthOf,bunks,lodge,fits,bigs,hurtOf,glare,floatYard,alone,escapes,sieged,canLand,counted,batDice,force,scorable,worn,diceOf,armour,wardenCap,gunDice,groundHit,freeShots,willTruce,settle,loose,size,yardAt,orderCost,capCost,powerTargets,buyCost,POWER,migrate,ownsHome,dealTiles,tileSpots,tileVal,modsFor,simSpace,batsAt,U,SHIPS,SPACE,FACTIONS,SCHOOLS,TECH,MANDATES,GAMBITS,GOALS,VOWS,MOTIONS,LAWTXT,HEX,NB,LAMP,Game,AI,newGame,reach,available,checkMoves,odds,simGround,canScore,progress,canTech,techCost,canPay,canFollow,placeable,yards,buildLimit,checkBuild,buildCost,costOf,truceCost,truced,income,cap,berths,nShips,sum,hitOn,moveOf,has,present,myWorlds,lampOwner,place,listU,fac,batteries,freeSkiff,dist,add};
+const api={MAXY,MAXC,yardsOf,coronas,spendCost,spendable,gunsOn,dealsFor,bribe,ownersAt,humans,read,HARD,PREF,skill,barred,isSafe,unclaimed,drifts,motionEv,hasFlag,berthOf,bunks,lodge,fits,bigs,hurtOf,glare,floatYard,alone,escapes,sieged,canLand,counted,batDice,force,scorable,worn,diceOf,armour,wardenCap,gunDice,groundHit,freeShots,willTruce,settle,loose,size,yardAt,orderCost,capCost,powerTargets,buyCost,POWER,migrate,ownsHome,dealTiles,tileSpots,tileVal,modsFor,simSpace,batsAt,U,SHIPS,SPACE,FACTIONS,SCHOOLS,TECH,MANDATES,GAMBITS,GOALS,VOWS,MOTIONS,LAWTXT,HEX,NB,LAMP,Game,AI,newGame,reach,available,checkMoves,odds,simGround,canScore,progress,canTech,techCost,canPay,canFollow,placeable,yards,buildLimit,checkBuild,buildCost,costOf,truceCost,truced,income,cap,berths,nShips,sum,hitOn,moveOf,has,present,myWorlds,lampOwner,place,listU,fac,batteries,freeSkiff,dist,add};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WV=api;
 })(typeof self!=='undefined'?self:this);
