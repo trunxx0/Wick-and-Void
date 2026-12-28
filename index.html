@@ -53,14 +53,14 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 #stat{min-height:40px;display:flex;align-items:center;font-weight:600;line-height:1.25}
 #res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-bottom:6px}#res div{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:19px}#res small{display:block;font-size:13px;font-weight:600}
 #res span{line-height:1.05}
-#acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#acts button{flex:1 0 auto;white-space:nowrap;padding-inline:11px}#board .n{paint-order:stroke;stroke:#f8ebd2;stroke-width:2.500px;stroke-opacity:.75}
+#acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#acts button{flex:1 0 auto;white-space:nowrap;padding-inline:11px}#board .n{paint-order:stroke;stroke:#12060a;stroke-width:2.600px;stroke-opacity:.9}
 #nav{display:flex;justify-content:space-between;margin-top:6px}#nav button{background:none;padding:4px 0;font-size:14px;font-weight:600;color:var(--soft)}
 </style>
 <div id="duo" hidden></div><div id="duobar" role="status" hidden></div>
 <div id="game" hidden>
 <header id="bar"><div><h3 id="rd"></h3><small id="ph"></small></div><div id="track"></div></header>
 <div id="board"><svg id="map" preserveAspectRatio="xMidYMid meet" viewBox="-287 -312 574 624"></svg><div id="zoom"><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" aria-label="Fit the galaxy">⤢</button><button data-a="snd"></button></div></div>
-<footer id="foot"><div id="stat" role="status"></div><div id="res"></div><div id="acts"></div>
+<footer id="foot"><div id="pick"></div><div id="stat" role="status"></div><div id="res"></div><div id="acts"></div>
 <nav id="nav"><button data-a="tab" data-t="goals">Ambitions</button><button data-a="tab" data-t="tech">Discoveries</button><button data-a="tab" data-t="mat">Your mat</button><button data-a="tab" data-t="rivals">Rivals</button><button data-a="tab" data-t="menu">Menu</button></nav></footer></div>
 
 <style>
@@ -214,6 +214,15 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 .lostn{font-style:italic;color:var(--soft)}
 @media(min-aspect-ratio:5/4){#tale header{min-height:84vh}#tale .wide{height:86vh}}
 .card.deal{border:2px solid transparent}.card.deal[aria-pressed=true]{border-color:var(--cream);background:var(--deep)}.card.deal:disabled{opacity:.6}
+.spk{width:40px;min-height:40px;padding:0;display:inline-grid;place-items:center;border-radius:50%;flex:none;background:var(--deep);color:var(--cream)}.card .spk{background:var(--deep)}.mc .spk{width:40px!important;height:40px;margin:0!important;border-radius:50%!important;background:var(--deep)!important;color:var(--cream)!important;flex:none}.mc h3{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pick{display:none}#foot.picking #pick{display:grid;gap:8px;padding:2px 0 6px}#foot.picking>:not(#pick):not(#nav){display:none!important}
+.pkh{display:flex;gap:12px;align-items:center;min-height:56px}.pkpic{width:48px;height:48px;flex:none}.pkt{flex:1;display:grid;gap:2px;line-height:1.2}.pkt b{font-size:18px;font-weight:800}
+.pkv{display:flex;gap:10px;align-items:center;min-height:58px;padding:6px 10px;border-radius:6px;background:var(--mid);line-height:1.2}.pkv>span{display:grid;gap:1px}.pkv b{font-size:17px}.pkw{width:44px;height:44px;flex:none}.pkn{display:flex;align-items:center;gap:4px;font-weight:700}
+.pkb{display:flex;gap:6px}.pkb button{flex:1 1 auto;padding-inline:10px}.pkb .go{flex:2 1 auto;white-space:nowrap}.pkb .pkl{flex:0 0 auto;font-size:14px;font-weight:600;background:none;color:var(--soft);padding-inline:4px}
+.pkb button svg,#acts button svg:not([viewBox^='-']){display:inline-block}
+.pkp{animation:pkp 1.6s ease-in-out infinite}@keyframes pkp{50%{stroke-opacity:.35}}@media(prefers-reduced-motion:reduce){.pkp{animation:none}}
+.cdn{position:relative;overflow:hidden}.cdn::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--ver);transform-origin:0 0;animation:cdn var(--t) linear forwards}@keyframes cdn{to{transform:scaleX(0)}}
+.card.adv.pick button{background:#34101a;color:var(--cream)}.card.adv{gap:6px}.tray i.r{box-shadow:none;outline:0;filter:drop-shadow(0 0 0 #fff);text-decoration:underline}
 /* two devices */
 #duob{display:grid;gap:8px}#duob[hidden]{display:none}#duob .row{gap:8px}#duob .row button{flex:1}
 #duo{position:fixed;inset:0;overflow-y:auto;z-index:32;background:var(--bg)}#duo[hidden]{display:none}.din{max-width:620px;margin:0 auto;padding:calc(28px + var(--top)) 18px calc(28px + var(--bot));display:grid;gap:16px}.din>h2{font-size:34px}.din .row{gap:8px}.din .row button{flex:1;min-height:52px}
@@ -229,6 +238,6 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 <section id="info" class="sheet" role="dialog" aria-labelledby="infoh" hidden><header><h2 id="infoh"></h2><button data-a="close">Close</button></header><div class="body"></div><footer></footer></section>
 <div id="arena" hidden role="dialog" aria-label="Battle"><div id="ah"></div><div id="af"></div><div id="ad"></div><div id="ab"></div><svg id="beams" aria-hidden="true"></svg><canvas id="fx" aria-hidden="true"></canvas></div><div id="view" hidden role="dialog" aria-label="A closer look"></div>
 <script src="peerjs.min.js?v=632d7b8a"></script>
-<script src="engine.js?v=51b30225"></script>
-<script src="ui.js?v=424a0fdd"></script>
+<script src="engine.js?v=7da77dab"></script>
+<script src="ui.js?v=023fd010"></script>
 </body></html>

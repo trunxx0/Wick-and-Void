@@ -38,6 +38,7 @@ The solo war in progress, a war for two on the device that started it, the list 
 - `engine.js`: the rules and the computer rivals
 - `peerjs.min.js`: connects two devices (PeerJS, MIT License)
 - `art`, `ships`, `real`: engraved and painted pictures
+- `sky`: the map: worlds, the galaxy behind them, the Mother Lamp and the hazards
 - `rules`: Standing Orders, the rules in full
 - `booklet`: The Book of Small Lights
 - `register`: Ships of the Ten Fleets
