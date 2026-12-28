@@ -1,1 +1,35 @@
-# Wick-and-Void
+# Wick & Void
+
+A space strategy game for one or two players that runs in a web browser. Lay out a galaxy, lead one of nine peoples, and be holding the Mother Lamp when the war ends.
+
+## Play
+
+Online: https://trunxx0.github.io/Wick-and-Void/
+
+On your own computer: choose **Code > Download ZIP** above, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. There is nothing to install, and it works without a connection. Keep all the folders next to `index.html`.
+
+## Play with someone on another device
+
+You need two phones or computers on the same wifi, each with this version of the game open. Both need the internet for a moment, to find each other. After that, the war goes straight between them.
+
+1. On the first device, choose your people and settings, then **Start a war for two**. It shows a four-letter code.
+2. On the second, choose **Join a war**, type the code, and choose a people.
+3. Press **Begin** on the first device.
+
+The first device runs the war and keeps the save, so a computer or a plugged-in phone is best. If the second drops out or reloads, it can rejoin with the same code, or a computer can play its seat until it's back. To stop for the day, use **Save and pause** in the menu, then **Continue together** on the front page.
+
+The two devices find each other through the free PeerJS service. No war data is kept there. If the wifi won't let them talk directly, the war is passed along, encrypted, through PeerJS's relay.
+
+## Saves
+
+The solo war in progress, a war for two on the device that started it, the list of past wars and the sound setting are kept by the browser you play in. They stay on that device, and clearing the browser's site data removes them.
+
+## What is in here
+
+- `index.html`, `ui.js`: the screens, battles, sound and war stories
+- `engine.js`: the rules and the computer rivals
+- `peerjs.min.js`: connects two devices (PeerJS, MIT License)
+- `art`, `ships`, `real`: engraved and painted pictures
+- `booklet`: The Book of Small Lights
+- `register`: Ships of the Nine Fleets
+- `fonts`: Barlow, Saira Stencil One and Literata, under the SIL Open Font License

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wick &amp; Void</title>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140a0d;--deep:#070304;--mid:#291419;--line:#5b2b33;--cream:#f3e6d0;--soft:#cdb3a2;--ver:#f2643c;--me:#f5b82e;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--cream);font:500 16px/1.42 Barlow,"Segoe UI",sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button{font:700 16px/1.15 Barlow,"Segoe UI",sans-serif;color:inherit;background:var(--mid);border:0;border-radius:6px;min-height:44px;padding:8px 14px;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--cream);color:#34101a}button.hot{background:var(--ver);color:#24060c}button:disabled{opacity:.42;cursor:default}
+:focus-visible{outline:3px solid var(--cream);outline-offset:2px}
+h1,h2{font-family:"Saira Stencil One","Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}h2{font-size:24px}h3{font-size:18px;line-height:1.2;margin:0;font-weight:800}p{margin:0}small{font-size:14px;color:var(--soft)}
+svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.grow{flex:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#title{position:fixed;inset:0;overflow-y:auto;z-index:30;background:var(--bg)}
+#poster{position:relative;height:50vh;min-height:320px;max-height:560px;overflow:hidden;background:#140a0d}
+#poster img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;-webkit-mask-image:linear-gradient(#000 62%,#0000);mask-image:linear-gradient(#000 62%,#0000)}
+#poster h1{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(46px,14vw,92px);color:var(--cream);text-shadow:0 3px 14px #000}
+#setup{max-width:620px;margin:0 auto;padding:18px 18px calc(28px + var(--bot));display:grid;gap:18px}
+#facs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#facs button{padding:6px 0;min-height:58px;display:grid;place-items:center;border:3px solid transparent}
+#facs button[aria-pressed=true]{border-color:var(--cream);background:var(--deep)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:6px}.seg button[aria-pressed=true]{background:var(--cream);color:#34101a}
+</style>
+<main id="title"><div id="poster"></div>
+<div id="setup"><button id="cont" class="hot" hidden></button>
+<p>Something put the stars out. The last few burn inside machines that were only meant to be temporary, and the machines are failing. Take the suns that are left, reach the Mother Lamp, and win more glory than your rivals.</p>
+<section><h3>Your people</h3><div id="facs" style="margin-top:8px"></div><div id="facinfo" style="margin-top:10px;min-height:104px"></div></section>
+<section><h3>Galaxy</h3><div class="seg" data-o="build"><button data-v="1">Lay it out</button><button data-v="0">Quick start</button></div><small id="gal"></small></section>
+<section><h3>Rivals</h3><div class="seg" data-o="rivals"><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div></section>
+<section><h3>Difficulty</h3><div class="seg" data-o="level"><button data-v="0">Gentle</button><button data-v="1">Even</button><button data-v="2">Hard</button></div><small id="lvl"></small></section>
+<section><h3>Glory to win</h3><div class="seg" data-o="target"><button data-v="10">10, short</button><button data-v="16">16, full</button><button data-v="20">20, long</button></div><small id="len"></small></section>
+<button id="start" class="go">Begin</button><section id="duob" hidden><h3>Play with someone in the room</h3><button id="dcont" class="hot" data-a="dcont" hidden></button><button id="drejoin" class="hot" data-a="drejoin" hidden></button><div class="row"><button data-a="dhost">Start a war for two</button><button data-a="djoin">Join a war</button></div><small>One of you starts it, and the other joins from their own phone or computer with a short code. It uses the choices above.</small></section><section id="wars" hidden></section></div></main>
+
+<style>
+#game{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:var(--top)}
+#bar{display:flex;align-items:center;gap:10px;padding:6px 12px;background:var(--deep)}
+#track{display:flex;gap:5px;flex:1;justify-content:flex-end}
+#track button{min-height:44px;min-width:38px;padding:0 5px;background:none;display:grid;justify-items:center;align-content:center;gap:3px;font-weight:800;font-size:19px}
+#track i{display:block;width:26px;height:6px;border-radius:3px}#track .on{background:var(--mid)}
+#board{position:relative;overflow:hidden;touch-action:none;background:var(--bg)}#board>svg{width:100%;height:100%}
+#board text{font-family:Barlow,sans-serif;font-weight:800;pointer-events:none}
+.hx{cursor:pointer;outline:none}.hx:focus-visible .tile{stroke:var(--cream);stroke-width:4}
+.pulse{animation:pu 1s ease-out infinite}@keyframes pu{50%{opacity:.25}}
+#zoom{position:absolute;right:10px;top:10px;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;background:var(--deep)}
+#foot{background:var(--deep);padding:8px 12px calc(6px + var(--bot))}
+#stat{min-height:40px;display:flex;align-items:center;font-weight:600;line-height:1.25}
+#res{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-bottom:6px}#res div{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:800;font-size:19px}#res small{display:block;font-size:13px;font-weight:600}
+#res span{line-height:1.05}
+#acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#acts button{flex:1 0 auto;white-space:nowrap;padding-inline:11px}#board .n{paint-order:stroke;stroke:#f8ebd2;stroke-width:2.500px;stroke-opacity:.75}
+#nav{display:flex;justify-content:space-between;margin-top:6px}#nav button{background:none;padding:4px 0;font-size:14px;font-weight:600;color:var(--soft)}
+</style>
+<div id="duo" hidden></div><div id="duobar" role="status" hidden></div>
+<div id="game" hidden>
+<header id="bar"><div><h3 id="rd"></h3><small id="ph"></small></div><div id="track"></div></header>
+<div id="board"><svg id="map" preserveAspectRatio="xMidYMid meet" viewBox="-287 -312 574 624"></svg><div id="zoom"><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" aria-label="Fit the galaxy">⤢</button><button data-a="snd"></button></div></div>
+<footer id="foot"><div id="stat" role="status"></div><div id="res"></div><div id="acts"></div>
+<nav id="nav"><button data-a="tab" data-t="goals">Ambitions</button><button data-a="tab" data-t="tech">Discoveries</button><button data-a="tab" data-t="mat">Your mat</button><button data-a="tab" data-t="rivals">Rivals</button><button data-a="tab" data-t="menu">Menu</button></nav></footer></div>
+
+<style>
+#dec{z-index:24!important}.sheet{position:fixed;left:0;right:0;bottom:0;max-height:82%;z-index:10;background:var(--bg);border-top:4px solid var(--ver);display:grid;grid-template-rows:auto minmax(0,1fr) auto;box-shadow:0 -14px 40px #12030899}
+#info{z-index:12}
+.sheet header{display:flex;gap:10px;align-items:center;padding:12px 16px 8px}.sheet header h2{flex:1}.sheet header button{font-size:14px}
+.body{grid-auto-rows:max-content;overflow-y:auto;padding:4px 16px 14px;display:grid;gap:10px;align-content:start}.sheet footer{padding:8px 16px calc(10px + var(--bot));background:var(--deep);display:flex;gap:8px;flex-wrap:wrap}.sheet footer button{flex:1}
+.card{background:var(--mid);border-radius:6px;padding:10px 12px;text-align:left;width:100%;display:grid;gap:3px;font-weight:500}
+.card.pick{background:var(--cream);color:#34101a}.card.pick small{color:#6b3340}.card b{font-size:17px;font-weight:800}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr) 44px 48px 44px;align-items:center;gap:4px}#dec .step:has(.th){grid-template-columns:62px minmax(0,1fr) 44px 40px 44px}.th img{width:58px;max-height:40px;object-fit:contain;display:block}.step button{padding:0;font-size:22px;background:var(--deep)}.step output{text-align:center;font-weight:800;font-size:18px}
+.meter{height:8px;background:var(--deep);border-radius:4px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ver)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px}
+.dice{display:flex;flex-wrap:wrap;gap:4px}.dice span{width:27px;height:27px;border-radius:5px;display:grid;place-items:center;font-weight:800;font-size:15px;background:var(--deep);color:var(--soft)}.dice .h{background:var(--ver);color:#24060c}
+.fleet{display:flex;flex-wrap:wrap;gap:4px 12px;font-weight:700}.fleet span{display:inline-flex;gap:5px;align-items:center}
+.warn{color:#ffb39f;font-weight:700}.vs{display:grid;gap:8px}
+@media(min-width:900px){#game{right:420px}.sheet{left:auto;width:420px;max-height:100%}#info,#dec{top:auto}#foot{padding-inline:24px}#title #setup{padding-top:28px}}
+@media(max-height:640px){.sheet{max-height:92%}}
+
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 11%;scrollbar-width:none}.mc{flex:0 0 100%;scroll-snap-align:center;background:var(--mid);display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;padding:0 14px 14px}
+.mc img{display:block;width:calc(100% + 28px);margin:0 -14px 4px;height:min(30vh,270px);object-fit:cover}.mc h3{font:400 25px/1.05 "Saira Stencil One","Arial Narrow",sans-serif}.mc button{width:100%}.nxt{display:flex;justify-content:center;align-items:center;gap:14px;font-weight:700}.nxt button{width:56px;padding:0;font-size:22px}
+.mat img.pl{display:block;width:calc(100% + 32px);margin:-4px -16px 0;height:190px;object-fit:cover;object-position:50% 40%}.un{display:grid;grid-template-columns:96px minmax(0,1fr) 58px;gap:12px;align-items:center;background:var(--mid);padding:10px 12px}.un img{width:96px;max-height:58px;object-fit:contain}.un svg{width:58px}.un dl{display:flex;flex-wrap:wrap;gap:2px 12px;margin:3px 0 0;font-size:15px}.un dl div{display:flex;gap:4px}.un dt{color:var(--soft)}.un dd{margin:0;font-weight:800}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}.big div{background:var(--mid);padding:8px 2px}.big b{display:block;font-size:26px;line-height:1.05}.big small{font-size:13px}
+.card button,.un button{background:var(--deep)}.card button.go{background:var(--cream)}.card .chips button{background:var(--deep)}.card button[aria-pressed=true]{background:var(--cream)}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button,.chips span{min-height:40px;padding:7px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px;background:var(--mid);border-radius:6px}.chips button[aria-pressed=true]{background:var(--cream);color:#1d0f12}
+#acts .ti{flex:0 0 auto;padding:4px;min-height:88px;width:88px;background:none;border:3px solid transparent}#acts .ti svg{width:76px;height:70px;margin:auto}#acts .ti[aria-pressed=true]{border-color:var(--cream);background:var(--mid)}
+</style>
+<style>
+#arena{position:fixed;inset:0;z-index:20;background:#070304;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding-top:var(--top);overflow:hidden}
+#arena::before{content:"";position:absolute;inset:0;background:url(art/war.webp) 50% 20%/cover;opacity:.2}#am strong{display:block;font:400 30px/1.05 "Saira Stencil One","Arial Narrow",sans-serif;margin-bottom:6px}#arena.battery::before{opacity:.12}#arena.ground::before{background-image:url(art/tallow.webp);opacity:.13}#arena>*{position:relative}
+#ah{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:10px 12px;font-weight:800;background:#070304cc}#ah h2{font-size:19px;text-align:center}#ah div:last-child{text-align:right}
+#af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:6px 8px;overflow:hidden}.sd{display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:calc(9px*var(--z)) 6px;justify-content:flex-start}.sd.e{justify-content:flex-end}
+.sh{position:relative;flex:none;transition:opacity .35s,transform .35s;padding:0;background:none;min-height:0;border-radius:0}.sh img{display:block;width:100%;height:auto}.e .sh img{transform:scaleX(-1)}.sh[data-k=cathedral]{width:calc(100%*var(--z))}.sh[data-k=flag]{width:calc(106%*var(--z))}.sh[data-k=bastion]{width:calc(90%*var(--z))}.sh[data-k=hauler]{width:calc(76%*var(--z))}.sh[data-k=lancer]{width:calc(74%*var(--z))}.sh[data-k=cutter]{width:calc(48%*var(--z))}.sh[data-k=skiff]{width:calc(27%*var(--z))}.sh[data-k=battery]{width:62%;max-width:210px}.sh[data-k=warden]{width:calc(37%*var(--z));max-width:124px}
+.sh.dmg img{filter:brightness(.62) contrast(1.3) sepia(.5)}.sh.dmg::after{content:"";position:absolute;left:34%;top:20%;width:34%;height:60%;background:radial-gradient(#ffb45c,#f2643c 34%,#f2643c00 70%);animation:fl .5s infinite alternate}@keyframes fl{to{opacity:.45;transform:scale(.82)}}
+.sh.fire{animation:kick .22s}@keyframes kick{40%{transform:translateX(-7px)}}.e .sh.fire{animation-name:kickr}@keyframes kickr{40%{transform:translateX(7px)}}.sh.hit{animation:shake .3s}@keyframes shake{25%{transform:translate(4px,-3px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
+.sh.dead{animation:boom .6s forwards}@keyframes boom{18%{filter:brightness(4) sepia(1)}to{opacity:0;transform:scale(1.25) rotate(5deg);filter:brightness(1.5) blur(3px)}}.sh.mark{outline:3px solid var(--ver);outline-offset:2px}.sh.mark2::before{content:"";position:absolute;inset:-4px;border:3px dashed #ffc46b;z-index:1}.can .m .sh{cursor:pointer}
+#arena.siege #af{grid-template-columns:1fr;grid-template-rows:minmax(0,1.05fr) minmax(0,1fr);gap:0;padding:0}#arena.siege .sd{justify-content:center;padding:6px 14px}#arena.siege .up{order:0}#arena.siege .gd{order:1;align-content:end;padding-bottom:16px;background:radial-gradient(130% 120% at 50% 118%,#0000 0 64%,#070304 65%),repeating-radial-gradient(130% 120% at 50% 118%,#6b4030 0 3px,#3a2018 4px 8px)}#arena.siege::before{opacity:.12}
+.cutl{animation:cu .36s both}@keyframes cu{0%{opacity:0;clip-path:inset(0 0 100% 0)}35%{opacity:1;clip-path:inset(0)}to{opacity:0;clip-path:inset(60% 0 0 0)}}#beams line.sl{animation-duration:.42s;animation-fill-mode:both}.bl{animation:bl .5s both}@keyframes bl{0%{opacity:0;transform:scale(.2)}30%{opacity:.95}to{opacity:0;transform:scale(1.25)}}
+#beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}#beams line{stroke-linecap:round;animation:bm .34s forwards}@keyframes bm{0%{opacity:0}25%{opacity:1}to{opacity:0}}
+#ad{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:6px 10px;min-height:74px;align-content:center;background:#070304cc}.tray{display:flex;flex-wrap:wrap;gap:4px;align-content:center}.tray.e{justify-content:flex-end}.tray i{font:800 17px/1 Barlow,sans-serif;width:29px;height:32px;display:grid;place-items:center;background:#33202a;color:#d9c4b5;clip-path:polygon(50% 0,100% 30%,86% 100%,14% 100%,0 30%)}.tray.s i{width:22px;height:25px;font-size:13px}.tray i.h{background:var(--ver);color:#1d0a08}.tray i.sp{animation:sp .16s infinite linear}@keyframes sp{50%{transform:rotate(14deg) translateY(-3px)}}
+#ab{min-height:176px;align-content:end;padding:8px 12px calc(10px + var(--bot));background:#070304;display:grid;gap:8px}#ab p{min-height:24px;font-weight:600;line-height:1.3}#ab .row{flex-wrap:nowrap}#ab .row button{flex:1;padding-inline:8px}#ab button.hot{flex:1.7;min-height:54px;font-size:19px}
+@media(min-width:900px){#arena{padding-inline:max(0px,calc(50vw - 560px))}.sd{padding:0 4%}#af{gap:90px}}
+</style>
+<style>
+/* realistic battles */
+#fx{display:none}
+#arena.real{background:#050304}
+#arena.real>*{z-index:1}
+#arena.real #ah{position:absolute;top:var(--top);left:0;right:0;z-index:6;background:linear-gradient(#050304e6,#05030400);padding-bottom:22px;pointer-events:none}
+#arena.real #af{grid-row:1/3;display:block;padding:0;position:relative}
+#arena.real #ad{background:#070304}
+#arena.real #fx{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#arena.real #beams{display:none}
+#arena.real::before{opacity:.42;bottom:30%}
+#arena.real #af::before{content:"";position:absolute;inset:-2%;background:url(real/bg_space.webp) 60% 100%/cover}
+#arena.real:is(.ground,.siege,.battery) #af::before{background:url(real/bg_ground.webp) 70% 60%/cover}
+#arena.real #af::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(#07030400,#070304);z-index:0;pointer-events:none}
+#arena.real .sd{position:absolute;display:block;padding:0;background:none}
+#arena.real .sh{position:absolute;width:auto;max-width:none;transition:top .65s,left .65s,right .65s,bottom .65s,width .65s,height .65s}
+#arena.real .sh img{position:absolute;inset:0;width:100%;height:100%}
+#arena.real .re,.vs2 .re{-webkit-mask:linear-gradient(100deg,#000 46%,#0000 54%) 0 0/300% 100%;mask:linear-gradient(100deg,#000 46%,#0000 54%) 0 0/300% 100%;transition:-webkit-mask-position 1s cubic-bezier(.5,0,.4,1),mask-position 1s cubic-bezier(.5,0,.4,1)}
+#arena.real .en,.vs2 .en{-webkit-mask:linear-gradient(100deg,#0000 46%,#000 54%) 0 0/300% 100%;mask:linear-gradient(100deg,#0000 46%,#000 54%) 0 0/300% 100%;transition:-webkit-mask-position 1s cubic-bezier(.5,0,.4,1),mask-position 1s cubic-bezier(.5,0,.4,1)}
+#arena.real.chart :is(.re,.en),#view.chart :is(.re,.en){-webkit-mask-position:100% 0;mask-position:100% 0}
+#arena.real:not(.chart,.wipe) .re{-webkit-mask:none;mask:none}#arena.real:not(.chart,.wipe) .en{display:none}
+#arena.real #af::before{transition:opacity 1.1s}
+#arena.real.chart #af::before{opacity:0}
+#arena.real .sh.dmg .re{filter:brightness(.74) contrast(1.1) sepia(.22)}#arena.real .sh.dmg::after{display:none}
+#arena.real.space .sd{animation:drift 9s infinite ease-in-out alternate}#arena.real.space .sd.e{animation-duration:11s;animation-direction:alternate-reverse}@keyframes drift{from{translate:-3px 2px}to{translate:4px -4px}}
+#arena.real .sh.fire{animation:kick2 .22s}#arena.real .e .sh.fire{animation-name:kick2r}@keyframes kick2{40%{transform:translateX(-4px)}}@keyframes kick2r{40%{transform:translateX(4px)}}
+#arena.real .sh.dead{animation:wreck 1.2s forwards ease-in}@keyframes wreck{10%{filter:brightness(2.6) sepia(.6)}45%{filter:brightness(.5);opacity:.9}to{opacity:0;filter:brightness(.2);transform:translateY(14px) rotate(5deg)}}
+#arena.real .sh.dead[data-k=warden]{animation-name:fall;transform-origin:30% 100%}@keyframes fall{25%{transform:rotate(-6deg)}70%{opacity:1;transform:rotate(-74deg) translateY(4px)}to{opacity:0;transform:rotate(-78deg) translateY(8px)}}#arena.real .e .sh.dead[data-k=warden]{animation-name:fallr;transform-origin:70% 100%}@keyframes fallr{25%{transform:rotate(6deg)}70%{opacity:1;transform:rotate(74deg) translateY(4px)}to{opacity:0;transform:rotate(78deg) translateY(8px)}}
+/* choosing losses: the far side dims, small ships come to the front, and what you've picked is outlined by its own shape */
+#arena.real .sh.mark{outline:none}#arena.real .sh.mark::before,#arena.real .sh.mark2::before{content:none}
+#arena.real .sd.e{transition:opacity .3s}#arena.real.can .sd.e{opacity:.34}#arena.real.spread .sd.e{opacity:.10}#arena.real.can .m{animation-play-state:paused}
+#arena.real.can .m .sh[data-k=lancer]{z-index:61!important}#arena.real.can .m .sh[data-k=cutter]{z-index:62!important}#arena.real.can .m .sh[data-k=skiff]{z-index:63!important}
+#arena.real .m .sh.mark2 .re{filter:brightness(1.05) drop-shadow(2px 0 0 #ffc46b) drop-shadow(-2px 0 0 #ffc46b) drop-shadow(0 2px 0 #ffc46b) drop-shadow(0 -2px 0 #ffc46b)}
+#arena.real .m .sh.mark .re{filter:brightness(.62) sepia(.5) drop-shadow(2px 0 0 #ff5a34) drop-shadow(-2px 0 0 #ff5a34) drop-shadow(0 2px 0 #ff5a34) drop-shadow(0 -2px 0 #ff5a34)}
+#arena.real.can .m .sh.aim:not(.mark,.mark2) .re{filter:brightness(1.2) drop-shadow(1px 0 0 #f8ebd2) drop-shadow(-1px 0 0 #f8ebd2) drop-shadow(0 1px 0 #f8ebd2) drop-shadow(0 -1px 0 #f8ebd2)}
+#arena.real .m .sh.mark::after,#arena.real .m .sh.mark2:not(.mark)::after{content:"Lost";display:block!important;position:absolute;left:50%;top:50%;translate:-50% -50%;inset-inline-end:auto;width:auto;height:auto;padding:2px 8px;border-radius:4px;background:#ff5a34;color:#1d0608;font:800 13px/1.35 Barlow,sans-serif;z-index:3;animation:none}#arena.real .m .sh.mark2:not(.mark)::after{content:"Damaged";background:#ffc46b}
+/* faction mats */
+.mat img.pl.hr{height:auto;aspect-ratio:3/2;object-position:50% 50%}
+.un.rl{grid-template-columns:minmax(0,1fr) 58px;padding:0 12px 12px;overflow:hidden}
+.un.rl .pic{grid-column:1/-1;margin:0 -12px;width:calc(100% + 24px);height:138px;padding:6px 10px;border-radius:0;background:radial-gradient(90% 120% at 50% 40%,#1c1214,#070405 78%)}
+.un.rl .pic img{width:100%;height:100%;max-height:none;object-fit:contain}.un.rl .pic:has(.tr){height:200px}.un.rl .pic.off img{filter:brightness(.42) saturate(.4)}
+#dec .step .th{background:none;min-height:44px;padding:0}
+/* a closer look */
+#view{position:fixed;inset:0;z-index:60;background:#050304 url(real/bg_space.webp) 60% 100%/cover;display:grid;grid-template-rows:minmax(0,1fr) auto;padding-top:var(--top)}
+.vs2{position:relative;margin:12px 6px}.vs2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}#view.troop{background-image:url(real/bg_ground.webp)}#view.troop .vs2{margin:40px 20px 0}
+.vt{background:linear-gradient(#07030400,#070304e8 22%);padding:34px 18px calc(18px + var(--bot));display:grid;gap:4px}.vt h2{font-size:34px}.vt button{margin-top:12px;min-height:50px}
+#arena.real .sd{inset:0;pointer-events:none}#arena.real .sd.m{z-index:3}#arena.real .sd.e{z-index:1}#arena.real .sh{pointer-events:auto}
+#arena.real .re{filter:brightness(var(--dim,1))}#arena.real:is(.ground,.siege) .sh[data-k=warden] .re{filter:brightness(var(--dim,1)) drop-shadow(0 3px 3px #000a)}
+#arena.real .sh.dmg .re{filter:brightness(calc(var(--dim,1)*.76)) contrast(1.1) sepia(.22)}
+/* wide screens and phones held sideways: the scene fills the window and the controls sit over it */
+@media(min-aspect-ratio:5/4){
+#arena.real{padding:0;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr) minmax(300px,600px) minmax(0,1fr)}
+#arena.real #ah{padding:calc(14px + var(--top)) 26px 30px;font-size:20px}#arena.real #ah h2{font-size:26px}
+#arena.real #af{grid-area:1/1/3/4}#arena.real::before{bottom:0}
+#arena.real #af::before{background:url(real/bg_space_w.webp) 50% 50%/cover}#arena.real:is(.ground,.siege,.battery) #af::before{background:url(real/bg_ground_w.webp) 50% 50%/cover}
+#arena.real #af::after{height:38%;background:linear-gradient(#07030400,#070304cc 70%,#070304);z-index:0}
+#arena.real #ad{display:contents}#arena.real .tray{grid-row:2;position:relative;z-index:5;align-self:end;padding:0 26px calc(24px + var(--bot))}#arena.real .tray:first-child{grid-column:1}#arena.real .tray.e{grid-column:3}
+#arena.real .tray i{width:36px;height:40px;font-size:21px}#arena.real .tray.s i{width:26px;height:30px;font-size:15px}
+#arena.real #ab{grid-area:2/2;min-height:0;background:none;z-index:5;padding:6px 0 calc(16px + var(--bot));justify-items:center;text-align:center}#arena.real #ab>:is(p,small){background:#070304d9;padding:4px 14px;border-radius:6px;min-height:0;max-width:100%}#arena.real #ab>p:empty{display:none}#arena.real #ab .row,#arena.real #ab>button{width:100%}#arena.real #ab .row{justify-content:center}#arena.real #ab button{text-shadow:none}
+#view{grid-template-rows:minmax(0,1fr);background-image:url(real/bg_space_w.webp);background-position:50% 50%}#view.troop{background-image:url(real/bg_ground_w.webp)}#view .vs2{margin:4vh 4vw 12vh 24vw;grid-area:1/1}#view.troop .vs2{margin:6vh 4vw 3vh 34vw}.vt{grid-area:1/1;align-self:end;justify-self:start;width:min(400px,42vw);background:none;padding:0 0 calc(26px + var(--bot)) 28px;text-shadow:0 1px 4px #000}.vt button{text-shadow:none}
+}
+@media(min-aspect-ratio:5/4) and (max-height:480px){#arena.real{grid-template-columns:minmax(0,1fr) minmax(260px,46%) minmax(0,1fr)}#arena.real #ah{padding:calc(6px + var(--top)) 16px 16px;font-size:15px}#arena.real #ah h2{font-size:18px}#arena.real #ab{gap:5px;padding-bottom:calc(8px + var(--bot))}#arena.real #ab p{font-size:15px;min-height:0;line-height:1.2}#arena.real #ab strong{font-size:22px;margin-bottom:2px}#arena.real #ab button,#arena.real #ab button.hot{min-height:44px;font-size:16px;padding-block:4px}#arena.real .tray{padding:0 12px calc(10px + var(--bot))}#arena.real .tray i{width:25px;height:28px;font-size:15px}#arena.real .tray.s i{width:20px;height:23px;font-size:12px}}
+@media(min-aspect-ratio:5/4) and (min-width:620px) and (max-width:899px){#game{right:min(46vw,380px)}.sheet{left:auto;width:min(46vw,380px);max-height:100%}#info,#dec{top:auto}}
+@media(min-width:1180px){#info:has(.mat){width:760px}#info:has(.mat) .un.rl .pic{height:170px}#info:has(.mat) .un.rl .pic:has(.tr){height:240px}}
+@media(min-width:900px),(min-aspect-ratio:5/4) and (min-width:620px){#info{z-index:25!important}}
+@media(min-width:1180px){#info .mat{grid-template-columns:repeat(2,minmax(0,1fr))}#info .mat>*{grid-column:1/-1}#info .mat>.un{grid-column:auto}#info .mat img.pl.hr{aspect-ratio:5/2;object-position:50% 72%}}
+
+#arena.real .sh.dead[data-n^=murmur]{animation:unmake .6s forwards ease-out}@keyframes unmake{to{opacity:0;filter:blur(5px) brightness(1.3);transform:scale(1.12)}}
+#arena.real .sh.dmg[data-n^=murmur] .re{filter:brightness(var(--dim,1));opacity:.72}
+/* the side column on a wide screen, when no sheet is open */
+#rest{display:none}
+@media(min-width:900px),(min-aspect-ratio:5/4) and (min-width:620px){#game:not([hidden])~#rest:not(:empty){position:fixed;top:0;right:0;bottom:0;width:420px;z-index:5;display:grid;gap:10px;align-content:start;overflow-y:auto;padding:calc(18px + var(--top)) 16px 20px;background:var(--deep)}#rest h3{margin-top:8px}
+.rk{display:grid;gap:4px}.rk button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;align-items:center;text-align:left;padding:8px 12px;min-height:0}.rk span{display:grid}.rk b{font-size:16px;font-weight:800}.rk strong{font-size:26px}.rk i{grid-column:1/-1;height:5px;background:var(--bg);border-radius:3px;overflow:hidden}.rk u{display:block;height:100%}}
+@media(min-aspect-ratio:5/4) and (min-width:620px) and (max-width:899px){#game:not([hidden])~#rest:not(:empty){width:min(46vw,380px)}}
+
+
+#arena.real .sh.hit{animation-duration:.42s}#arena.real .sh.fire{animation-duration:.3s}
+/* choosing a side */
+#facs{grid-template-columns:repeat(3,minmax(0,1fr))}#facs button{padding:0 0 9px;overflow:hidden;gap:7px;align-content:start}#facs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}#facs button b{font-size:14px;line-height:1.12;padding:0 4px;text-align:center}
+#zoom button[data-a=snd]{display:grid;place-items:center}
+#mute{display:none}body:has(#arena:not([hidden])) #mute{display:grid;place-items:center;position:fixed;z-index:45;left:10px;top:calc(46px + var(--top));width:42px;min-height:42px;padding:0;background:#070304a8}
+/* a phone held sideways: the map takes the whole height, everything else goes beside it */
+@media(min-aspect-ratio:5/4) and (max-height:480px){
+:root{--col:clamp(300px,43vw,400px)}
+#game{right:0;grid-template-columns:minmax(0,1fr) var(--col);grid-template-rows:auto minmax(0,1fr) auto}
+#board{grid-area:1/1/4/2}#bar{grid-area:1/2;padding:4px 14px}#foot{grid-area:2/2/4/3;display:grid;grid-template-rows:minmax(0,1fr) auto auto auto;padding:4px 14px calc(4px + var(--bot));align-items:end}
+#stat{align-self:center;font-size:17px;line-height:1.3;min-height:0;overflow:hidden}#acts{flex-wrap:wrap;overflow:visible}#acts button{min-height:42px;flex:1 1 auto}#nav{margin-top:2px}#nav button{min-height:40px}
+#game:not([hidden])~#rest:not(:empty){display:none}
+#zoom{right:8px;top:8px;gap:5px}#zoom button{width:40px;min-height:40px}
+.sheet{left:auto!important;right:0;width:var(--col)!important;top:0!important;max-height:100%}.sheet header{padding:6px 14px 4px}.sheet footer{padding:6px 14px calc(6px + var(--bot))}.car{--h:1}
+#info:has(.mat){width:min(620px,72vw)!important}
+#bar>div:first-child{flex:none}#bar h3{white-space:nowrap}#track{gap:0!important;min-width:0;flex:1;justify-content:flex-end}#track>*{min-width:0!important;padding-left:0!important;padding-right:0!important;flex:0 1 44px}
+#mute{top:calc(34px + var(--top))!important}
+}
+
+@media (max-aspect-ratio:1/1){#zoom{display:flex}}
+/* the ending */
+#tale{position:fixed;inset:0;z-index:50;overflow-y:auto;background:#0e0709;color:#e9dcc6;outline:none;font:500 17px/1.6 Barlow,sans-serif}
+#tale header{position:relative;min-height:min(78vh,620px);display:grid;align-items:end}#tale header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}#tale header div{position:relative;padding:110px max(18px,calc(50% - 370px)) 22px;background:linear-gradient(#0e070900,#0e0709e0 55%,#0e0709)}
+#tale h1{font-size:clamp(38px,10.5vw,78px);line-height:1;text-wrap:balance}#tale header p{margin:12px 0 0;font-size:18px;color:#d9c3ae;max-width:44ch}
+#tale .in{max-width:776px;margin:0 auto;padding:0 18px}#tale section{padding:26px 0 18px}#tale h2{font-size:clamp(28px,7vw,42px);line-height:1.05;margin:0 0 14px}#tale h3{margin:18px 0 6px;color:#ee7a3a}#tale p{margin:0 0 .9em;max-width:62ch}
+#tale ol{list-style:none;margin:0;padding:0}.rkk li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:0 12px;align-items:center;padding:9px 0;border-top:1px solid #3a1d1c}.rkk li:first-child{border:0}.rkk b{font-size:18px;font-weight:800;line-height:1.2}.rkk span{grid-column:2;font-size:14px;color:#cdb3a2}.rkk svg{grid-row:1/3}.rkk strong{grid-column:3;grid-row:1/3;font-size:30px}
+#tale .tl{margin:22px 0 4px}#tale .tl svg{width:100%;height:auto;display:block}#tale .tl text{fill:#cdb3a2;font:600 21px Barlow,sans-serif}
+.tn li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:14px;padding:12px 0;border-top:1px solid #3a1d1c}.tn li:first-child{border:0}.tn b{color:#ee7a3a;font-weight:800}#tale .tn p{margin:0}
+.tb .vs{position:relative;height:clamp(170px,42vw,300px);margin:4px 0 16px;background:radial-gradient(70% 90% at 50% 55%,#32140f,#0e0709 78%);overflow:hidden}.tb .vs img{position:absolute;width:58%;height:72%;object-fit:contain}.tb .vs .a{left:0;bottom:4%;object-position:0 100%;transform:rotate(-7deg)}.tb .vs .b{right:0;top:4%;object-position:0 0;transform:scaleX(-1) rotate(8deg)}
+.nm{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:12px 16px;max-width:none!important}.nm span{font-weight:700;line-height:1.25}.nm small{display:block;font-weight:500;color:#cdb3a2}
+#tale .wide{display:block;width:100%;height:min(70vh,560px);object-fit:cover;-webkit-mask-image:linear-gradient(#0000,#000 22%,#000 70%,#0000);mask-image:linear-gradient(#0000,#000 22%,#000 70%,#0000)}#tale .fin{font-size:19px;line-height:1.62;padding-top:4px}#tale .lf{color:#d9b59a}
+#tale footer{padding:22px max(18px,calc(50% - 370px)) calc(34px + var(--bot))}#tale footer button{width:100%;min-height:54px;font-size:19px}
+#wars{display:grid;gap:6px}#wars[hidden]{display:none}#wars .card{grid-template-columns:34px minmax(0,1fr);align-items:center;gap:12px}#wars .card span{display:grid}
+.lostn{font-style:italic;color:var(--soft)}
+@media(min-aspect-ratio:5/4){#tale header{min-height:84vh}#tale .wide{height:86vh}}
+/* two devices */
+#duob{display:grid;gap:8px}#duob[hidden]{display:none}#duob .row{gap:8px}#duob .row button{flex:1}
+#duo{position:fixed;inset:0;overflow-y:auto;z-index:32;background:var(--bg)}#duo[hidden]{display:none}.din{max-width:620px;margin:0 auto;padding:calc(28px + var(--top)) 18px calc(28px + var(--bot));display:grid;gap:16px}.din>h2{font-size:34px}.din .row{gap:8px}.din .row button{flex:1;min-height:52px}
+.dcode{display:flex;gap:8px;justify-content:center;min-height:92px;align-items:center}.dcode span{font:400 60px/1 "Saira Stencil One","Arial Narrow",sans-serif;background:var(--deep);color:var(--cream);width:72px;height:88px;display:grid;place-items:center;border-radius:6px}.dcode i{color:var(--soft)}
+.dface{display:grid;grid-template-columns:132px 1fr;gap:14px;align-items:center;background:var(--deep);border-radius:6px;overflow:hidden}.dface img{display:block;width:132px;height:88px;object-fit:cover}.dface div{display:grid;gap:2px}.dface b{font-size:20px}
+.dwait{color:var(--soft)}#dcin{font:400 52px/1 "Saira Stencil One","Arial Narrow",sans-serif;letter-spacing:.18em;text-align:center;text-transform:uppercase;width:100%;min-height:88px;background:var(--deep);color:var(--cream);border:3px solid var(--line);border-radius:6px;padding:8px 0 8px .18em}#dcin:focus{outline:none;border-color:var(--cream)}
+.dfacs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dfacs button{padding:0 0 9px;overflow:hidden;display:grid;gap:7px;align-content:start;border:3px solid transparent;text-align:center}.dfacs button[aria-pressed=true]{border-color:var(--cream);background:var(--deep)}.dfacs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.dfacs b{font-size:14px;line-height:1.12;padding:0 4px}.dinfo{display:grid;gap:8px}
+#duobar{position:fixed;z-index:46;left:50%;transform:translateX(-50%);top:calc(56px + var(--top));width:min(560px,calc(100% - 20px));background:var(--cream);color:#34101a;border-radius:6px;padding:10px 12px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px #000a}#duobar[hidden]{display:none}#duobar span{flex:1;font-size:15px;line-height:1.3}#duobar .cd{font-size:19px;letter-spacing:.08em}#duobar b:not(.cd){display:block}#duobar button{background:#34101a;color:var(--cream);font-size:15px}
+</style>
+<button id="mute" data-a="snd"></button><article id="tale" hidden tabindex="-1" aria-label="How the war is remembered"></article>
+<aside id="rest" aria-label="Where things stand"></aside>
+<section id="dec" class="sheet" role="dialog" aria-labelledby="dech" hidden><header><h2 id="dech"></h2><button data-a="min">See map</button></header><div class="body"></div><footer></footer></section>
+<section id="info" class="sheet" role="dialog" aria-labelledby="infoh" hidden><header><h2 id="infoh"></h2><button data-a="close">Close</button></header><div class="body"></div><footer></footer></section>
+<div id="arena" hidden role="dialog" aria-label="Battle"><div id="ah"></div><div id="af"></div><div id="ad"></div><div id="ab"></div><svg id="beams" aria-hidden="true"></svg><canvas id="fx" aria-hidden="true"></canvas></div><div id="view" hidden role="dialog" aria-label="A closer look"></div>
+<script src="peerjs.min.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body></html>
