@@ -1,6 +1,6 @@
 # Wick & Void
 
-A space strategy game for one or two players that runs in a web browser. Lay out a galaxy, lead one of ten peoples, and be holding the Mother Lamp when the war ends.
+A space strategy game that runs in a web browser. Lay out a galaxy, lead one of ten peoples, and be holding the Mother Lamp when the war ends.
 
 ## Play
 
@@ -19,6 +19,10 @@ Online: https://trunxx0.github.io/Wick-and-Void/
 **On a computer:** the button above works too, or choose **Code > Download ZIP**, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. Keep all the folders next to `index.html`.
 
 Wars against the computer need no connection. A war for two needs the internet to start.
+
+## Play together at one screen
+
+From two to six people can take turns at the same screen, with computers in the other seats. On the front page, press **Set up a shared war**. It works best on a computer or a tablet, and needs no connection.
 
 ## Play with someone on another device
 

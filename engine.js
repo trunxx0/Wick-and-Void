@@ -513,7 +513,7 @@ class Game{
     if(a.t==='power'){await this.power(p,a.v);return true}
     if(a.t==='sic'){if(x.crowns>=3&&a.q!==a.at&&a.at!==p){x.crowns-=3;G.pl[a.q].crowns+=3;G.grudge[a.q+'-'+a.at]=(G.grudge[a.q+'-'+a.at]||0)+5;await this.say(p,()=>`${nm(G,p)} paid ${fac(G,a.q).n} to turn on ${nm(G,a.at)==='You'?'you':fac(G,a.at).n}.`)}return true}
     /* another person has to agree to a truce */
-    if(a.t==='truce'&&!G.pl[a.q].ai){if(a.q===p||truced(G,p,a.q)||(x.st.pact||0)>1)return true;x.st.pact=(x.st.pact||0)+1;const yes=await this.agent.offer(G,{t:'pact',p,to:a.q});if(this.stop)return true;if(yes)G.truce[p+'-'+a.q]=G.round+1;const you=q=>nm(G,q)==='You'?'you':fac(G,q).n;await this.say(yes?p:a.q,yes?()=>`${nm(G,p)} signed a truce with ${you(a.q)} until the end of round ${G.round+1}.`:()=>`${nm(G,a.q)} turned down a truce with ${you(p)}.`);return true}
+    if(a.t==='truce'&&!G.pl[a.q].ai){if(a.q===p||truced(G,p,a.q)||(x.st.pact||0)>1)return true;x.st.pact=(x.st.pact||0)+1;const yes=await this.agent.offer(G,{t:'pact',p,to:a.q});if(this.stop)return true;if(yes)G.truce[p+'-'+a.q]=truceTo(G);const you=q=>nm(G,q)==='You'?'you':fac(G,q).n;await this.say(yes?p:a.q,yes?()=>`${nm(G,p)} signed a truce with ${you(a.q)} until the end of round ${truceTo(G)}.`:()=>`${nm(G,a.q)} turned down a truce with ${you(p)}.`);return true}
     if(a.t==='sic'&&!G.pl[a.q].ai)return true;
     if(a.t==='truce'&&!willTruce(G,p,a.q))return true;
     if(a.t==='truce'){const c=truceCost(G,p,a.q);if(x.crowns>=c){x.crowns-=c;G.pl[a.q].crowns+=c;G.truce[p+'-'+a.q]=truceTo(G);G.grudge[a.q+'-'+p]=0;await this.say(p,()=>`${nm(G,p)} signed a truce with ${fac(G,a.q).n} until the end of round ${truceTo(G)}.`)}return true}
