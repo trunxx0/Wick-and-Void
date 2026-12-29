@@ -12,9 +12,13 @@ Online: https://trunxx0.github.io/Wick-and-Void/
 - [The Book of Small Lights](https://trunxx0.github.io/Wick-and-Void/booklet/), the lore
 - [Ships of the Ten Fleets](https://trunxx0.github.io/Wick-and-Void/register/), the ships
 
-## Play on your own computer
+## Play without a connection
 
-Choose **Code > Download ZIP** above, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. There is nothing to install, and it works without a connection. Keep all the folders next to `index.html`.
+**On a phone or tablet:** open the [website](https://trunxx0.github.io/Wick-and-Void/) and press **Save the game on this device** on the front page. It takes 32 MB. After that the same address opens with no connection, and updates itself when you're online. A downloaded copy of these files won't work on a phone, because phones open one file at a time.
+
+**On a computer:** the button above works too, or choose **Code > Download ZIP**, unzip it and open `index.html` in Chrome, Edge, Firefox or Safari. Keep all the folders next to `index.html`.
+
+Wars against the computer need no connection. A war for two needs the internet to start.
 
 ## Play with someone on another device
 
@@ -37,6 +41,7 @@ The solo war in progress, a war for two on the device that started it, the list 
 - `index.html`, `ui.js`: the screens, battles, sound and war stories
 - `engine.js`: the rules and the computer rivals
 - `peerjs.min.js`: connects two devices (PeerJS, MIT License)
+- `offline.js`, `sw.js`, `game.webmanifest`, `icons`: keep the game on a phone, for playing with no connection
 - `art`, `ships`, `real`: engraved and painted pictures
 - `sky`: the map: worlds, the galaxy behind them, the Mother Lamp and the hazards
 - `rules`: Standing Orders, the rules in full

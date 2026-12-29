@@ -15,6 +15,8 @@ h1,h2{font-family:"Saira Stencil One","Arial Narrow",sans-serif;font-weight:400;
 svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.grow{flex:1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style><style>#books>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}#books a{color:inherit;text-decoration:none;display:block}#books img{display:block;width:100%;height:auto;border-radius:4px;margin-bottom:8px}#books b{display:block;line-height:1.2}#books a:hover b{color:var(--me)}</style>
+<link rel="manifest" href="game.webmanifest"><meta name="theme-color" content="#160a0d"><link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/192.png">
+<style>#offl{display:grid;gap:8px}#offl button{width:100%}#offl [hidden],#lone[hidden]{display:none}#lone{display:grid;gap:10px;border:3px solid #ee7a3a}#lone .btn{display:block;text-align:center;padding:14px;border-radius:6px;background:#f3e6cf;color:#34101a;font-weight:700;text-decoration:none}</style>
 </head><body>
 
 <style>
@@ -29,14 +31,14 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:6px}.seg button[aria-pressed=true]{background:var(--cream);color:#34101a}
 </style>
 <main id="title"><div id="poster"></div>
-<div id="setup"><button id="cont" class="hot" hidden></button>
+<div id="setup"><section id="lone" class="card" hidden><b>This copy can’t play</b><span>Your phone has opened one file by itself, without its pictures or its rules. The website has everything, and you can save it there to play with no connection.</span><a class="btn" href="https://trunxx0.github.io/Wick-and-Void/">Go to the website</a></section><button id="cont" class="hot" hidden></button>
 <p>Something put the stars out. The last few burn inside machines that were only meant to be temporary, and the machines are failing. Take the suns that are left, reach the Mother Lamp, and win more glory than your rivals.</p>
 <section><h3>Your people</h3><div id="facs" style="margin-top:8px"></div><div id="facinfo" style="margin-top:10px;min-height:104px"></div></section>
 <section><h3>Galaxy</h3><div class="seg" data-o="build"><button data-v="1">Lay it out</button><button data-v="0">Quick start</button></div><small id="gal"></small></section>
 <section><h3>Rivals</h3><div class="seg" data-o="rivals"><button data-v="2">2</button><button data-v="3">3</button><button data-v="5">5</button></div></section>
 <section><h3>Difficulty</h3><div class="seg" data-o="level"><button data-v="0">Gentle</button><button data-v="1">Even</button><button data-v="2">Hard</button></div><small id="lvl"></small></section>
 <section><h3>Glory to win</h3><div class="seg" data-o="target"><button data-v="10">10, short</button><button data-v="16">16, full</button><button data-v="20">20, long</button></div><small id="len"></small></section>
-<button id="start" class="go">Begin</button><section id="duob" hidden><h3>Play with someone in the room</h3><button id="dcont" class="hot" data-a="dcont" hidden></button><button id="drejoin" class="hot" data-a="drejoin" hidden></button><div class="row"><button data-a="dhost">Start a war for two</button><button data-a="djoin">Join a war</button></div><small>One of you starts it, and the other joins from their own phone or computer with a short code. It uses the choices above.</small></section><section id="books"><h3>To read</h3><div><a href="rules/index.html"><img src="shelf/rules.webp" width="420" height="560" alt=""><b>Standing Orders</b><small>The rules</small></a><a href="booklet/index.html"><img src="shelf/booklet.webp" width="420" height="560" alt=""><b>The Book of Small Lights</b><small>The lore</small></a><a href="register/index.html"><img src="shelf/register.webp" width="420" height="560" alt=""><b>Ships of the Ten Fleets</b><small>The ships</small></a></div></section><section id="wars" hidden></section></div></main>
+<button id="start" class="go">Begin</button><section id="duob" hidden><h3>Play with someone in the room</h3><button id="dcont" class="hot" data-a="dcont" hidden></button><button id="drejoin" class="hot" data-a="drejoin" hidden></button><div class="row"><button data-a="dhost">Start a war for two</button><button data-a="djoin">Join a war</button></div><small>One of you starts it, and the other joins from their own phone or computer with a short code. It uses the choices above.</small></section><section id="offl" hidden data-mb="32"><h3>Play without a connection</h3><button class="k"></button><small></small><button class="x" hidden>Remove the saved copy</button></section><section id="books"><h3>To read</h3><div><a href="rules/index.html"><img src="shelf/rules.webp" width="420" height="560" alt=""><b>Standing Orders</b><small>The rules</small></a><a href="booklet/index.html"><img src="shelf/booklet.webp" width="420" height="560" alt=""><b>The Book of Small Lights</b><small>The lore</small></a><a href="register/index.html"><img src="shelf/register.webp" width="420" height="560" alt=""><b>Ships of the Ten Fleets</b><small>The ships</small></a></div></section><section id="wars" hidden></section></div></main>
 
 <style>
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:var(--top)}
@@ -241,4 +243,6 @@ svg{display:block}[hidden]{display:none!important}.row{display:flex;gap:8px;alig
 <script src="peerjs.min.js?v=632d7b8a"></script>
 <script src="engine.js?v=5b7987a0"></script>
 <script src="ui.js?v=be0a0f7c"></script>
+<script src="offline.js?v=d494c30b"></script>
+<script>if(!window.WV&&!/^http/.test(location.protocol))document.getElementById("lone").hidden=false</script>
 </body></html>
